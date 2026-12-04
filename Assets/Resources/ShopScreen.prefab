@@ -2190,6 +2190,14 @@ PrefabInstance:
       propertyPath: m_hasFontAssetChanged
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8178720793438655933, guid: bf3131a7b0d02b34c941bd1d5964916a, type: 3}
+      propertyPath: m_MinWidth
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8178720793438655933, guid: bf3131a7b0d02b34c941bd1d5964916a, type: 3}
+      propertyPath: m_MinHeight
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 8674945630883390950, guid: bf3131a7b0d02b34c941bd1d5964916a, type: 3}
       propertyPath: m_fontAsset
       value: 
@@ -2491,6 +2499,14 @@ PrefabInstance:
     - target: {fileID: 7629194253684397994, guid: bf3131a7b0d02b34c941bd1d5964916a, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8178720793438655933, guid: bf3131a7b0d02b34c941bd1d5964916a, type: 3}
+      propertyPath: m_MinWidth
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8178720793438655933, guid: bf3131a7b0d02b34c941bd1d5964916a, type: 3}
+      propertyPath: m_MinHeight
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 8674945630883390950, guid: bf3131a7b0d02b34c941bd1d5964916a, type: 3}
       propertyPath: m_fontAsset

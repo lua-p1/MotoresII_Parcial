@@ -1679,7 +1679,7 @@ TilemapRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: e290c01cde2673242a774bd7e8d4b65a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -27593,7 +27593,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 50
-  m_Sprite: {fileID: 21300000, guid: 556b01b70636a5f429fa844d89833994, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 8b60e654fc832ba46b87b44fe37345f0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -27613,8 +27613,8 @@ Transform:
   m_GameObject: {fileID: 1867704778}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -1, z: 0, w: 0}
-  m_LocalPosition: {x: 0, y: -1.05, z: 0}
-  m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
+  m_LocalPosition: {x: 0, y: -1.01, z: 0}
+  m_LocalScale: {x: 1.1, y: 1.1, z: 1.1}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 2138945286}
@@ -27658,7 +27658,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.8, y: 1.71}
+    oldSize: {x: 1.8, y: 1.77}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -27779,8 +27779,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerHealth: {fileID: 1867704791}
   spriteRenderer: {fileID: 1867704779}
-  flickerInterval: 0.08
-  minAlpha: 0.2
+  flickerInterval: 0.2
+  flickerColor: {r: 1, g: 1, b: 1, a: 0.2509804}
 --- !u!95 &1867704793
 Animator:
   serializedVersion: 7
@@ -28263,7 +28263,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 68
-  m_Sprite: {fileID: 21300000, guid: bfba98a10fd4c474c8191ad59c66d4d6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 9b7ce9fcbe1ced647a7fbe03f8386e8b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 4416d2f122463ff428f9176e122beb16
+guid: df255bd9153d867428c26d81d3bfd73a
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -72,10 +72,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 256
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -116,10 +116,10 @@ TextureImporter:
       name: 4_0
       rect:
         serializedVersion: 2
-        x: 11
+        x: 8
         y: 41
-        width: 155
-        height: 128
+        width: 161
+        height: 134
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

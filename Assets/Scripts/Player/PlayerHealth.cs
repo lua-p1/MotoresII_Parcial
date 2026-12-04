@@ -5,7 +5,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 {
     [Header("Health Config")]
     [SerializeField] private float maxHealth = 5f;
-    [SerializeField] private float invincibilityDuration = 0.5f;
+    [SerializeField] private float invincibilityDuration = 0.8f;
     public float CurrentHealth { get; private set; }
     public float MaxHealth => maxHealth;
     public bool IsInvulnerable { get; private set; }

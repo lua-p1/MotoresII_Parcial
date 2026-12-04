@@ -11,9 +11,8 @@ public class PlayerFlicker : MonoBehaviour
     [Tooltip("Intervalo en segundos entre cada parpadeo")]
     [SerializeField] private float flickerInterval = 0.08f;
 
-    [Tooltip("Nivel de transparencia durante el parpadeo (0 = invisible, 1 = opaco)")]
-    [Range(0f, 1f)]
-    [SerializeField] private float minAlpha = 0.2f;
+    [Tooltip("Color y transparencia (canal A) durante el parpadeo")]
+    [SerializeField] private Color flickerColor = new Color(1f, 0f, 0f, 0.5f);
 
     private Coroutine _flickerCoroutine;
     private Color _originalColor;
@@ -68,17 +67,15 @@ public class PlayerFlicker : MonoBehaviour
     private IEnumerator FlickerRoutine(float duration)
     {
         float elapsed = 0f;
-        bool isLowAlpha = false;
+        bool useFlickerColor = false;
 
         while (elapsed < duration)
         {
-            isLowAlpha = !isLowAlpha;
+            useFlickerColor = !useFlickerColor;
 
             if (spriteRenderer != null)
             {
-                Color color = _originalColor;
-                color.a = isLowAlpha ? minAlpha : _originalColor.a;
-                spriteRenderer.color = color;
+                spriteRenderer.color = useFlickerColor ? flickerColor : _originalColor;
             }
 
             yield return new WaitForSeconds(flickerInterval);
