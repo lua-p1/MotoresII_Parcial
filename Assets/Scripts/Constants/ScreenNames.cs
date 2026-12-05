@@ -5,7 +5,7 @@ public static class ScreenNames
     public const string NoCoins = "NoCoinsScreen";
     public const string BuyConfirm = "BuyConfirmScreen";
     public const string Pause = "PauseScreen";
-    public const string StartHint = "StartHintScreen";
     public const string GameOver = "GameOverScreen";
     public const string Victory = "VictoryScreen";
+    public const string TutorialStartHint = "TutorialStartHintScreen";
 }
