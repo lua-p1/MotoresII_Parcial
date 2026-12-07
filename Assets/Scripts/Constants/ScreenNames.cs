@@ -8,4 +8,5 @@ public static class ScreenNames
     public const string GameOver = "GameOverScreen";
     public const string Victory = "VictoryScreen";
     public const string TutorialStartHint = "TutorialStartHintScreen";
+    public const string TutorialKillHint = "TutorialKillHintScreen";
 }

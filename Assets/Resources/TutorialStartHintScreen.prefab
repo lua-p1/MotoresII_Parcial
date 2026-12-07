@@ -255,11 +255,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   hand: {fileID: 3883770692486716232}
-  handImage: {fileID: 5705674798808769312}
   line: {fileID: 7320837809168019603}
   from: {x: -300, y: 0}
   to: {x: 300, y: 0}
-  startDelay: 1
+  startDelay: 0
   fadeDuration: 0.25
   pressDelay: 0.25
   dragDuration: 0.8
