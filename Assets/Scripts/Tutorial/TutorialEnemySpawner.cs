@@ -15,6 +15,7 @@ public class TutorialEnemySpawner : MonoBehaviour
     [SerializeField] private Transform player;
     private PatrolEnemyService _enemyService;
     private GroundDetector _playerGround;
+    private PatrolEnemy _currentEnemy;
     //Solo se puede spawnear si el player esta parado en una plataforma
     public bool CanSpawn => _playerGround != null && _playerGround.CurrentPlatform != null;
     private void Awake()
@@ -49,8 +50,16 @@ public class TutorialEnemySpawner : MonoBehaviour
         //Llamo al Spawn del service, igual que PatrolEnemySpawner:
         //direction -> arranca caminando hacia el player: si quedo a la derecha (1) va a la izquierda (-1)
         //minX y maxX -> patrulla toda la plataforma del player
-        _enemyService.Spawn(spawnPos, -side, minX, maxX);
+        _currentEnemy=_enemyService.Spawn(spawnPos, -side, minX, maxX);
         return side;
+    }
+    //Hace desaparecer al ultimo enemigo que spawnee: vuelve al pool sin contar como kill (no dispara EnemyKilled)
+    //Solo si sigue activo: si ya volvio al pool (lo mataron), hacerle Despawn de nuevo lo meteria dos veces en el pool
+    public void DespawnCurrent()
+    {
+        if (_currentEnemy == null || !_currentEnemy.gameObject.activeSelf) return;
+        _currentEnemy.Despawn();
+        _currentEnemy = null;
     }
     private bool IsOnPlatform(Vector2 position, float minX, float maxX)
     {
