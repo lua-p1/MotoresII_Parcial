@@ -89,7 +89,7 @@ public class SceneLoader : MonoBehaviour
         //SceneUtility.GetScenePathByBuildIndex() recibe el indice de una escena y devuelve su ruta dentro del proyecto.
         //Ej:-> "Assets/Scenes/Level2.unity"
         string scenePath = SceneUtility.GetScenePathByBuildIndex(nextIndex);
-        //System.IO.Path.GetFileNameWithoutExtension() extrae el nombre del archivo sin carpetas ni extension.
+        //System.IO.Path.GetFileNameWithoutExtension() extrae el nombre del archivo sin carpetas (ruta) ni extension.
         //Ej: "Assets/Scenes/Level2.unity" -> "Level2"
         string sceneName = System.IO.Path.GetFileNameWithoutExtension(scenePath);
         //Cargo la escena por nombre con el LoadScene de siempre. Ej: LoadScene("Level2")
