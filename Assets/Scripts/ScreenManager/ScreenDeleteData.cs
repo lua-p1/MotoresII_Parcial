@@ -12,6 +12,6 @@ public class ScreenDeleteData : ScreenBase
         PlayerPrefs.DeleteAll();                                   // monedas, energia, corazon pendiente
         VolumeSettings.Save(volume);
         PlayerPrefs.Save();
-        SceneManager.LoadScene(menuSceneName);                     // los managers vuelven a cargar desde cero
+        SceneLoader.Instance.LoadScene(menuSceneName);                     // los managers vuelven a cargar desde cero
     }
 }

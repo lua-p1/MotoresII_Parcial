@@ -11,6 +11,6 @@ public class ScreenLevelSelect : ScreenBase
             ScreenManager.Instance.Push(ScreenNames.NoStamina);
             return;
         }
-        SceneManager.LoadScene(sceneName);
+        SceneLoader.Instance.LoadScene(sceneName);
     }
 }

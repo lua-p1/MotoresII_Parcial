@@ -13,11 +13,11 @@ public class ScreenEnd : ScreenBase
             ScreenManager.Instance.Push(ScreenNames.NoStamina);
             return;
         }
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        SceneLoader.Instance.ReloadCurrentScene();
     }
     public void BTN_Menu()
     {
-        SceneManager.LoadScene(menuSceneName);
+        SceneLoader.Instance.LoadScene(menuSceneName);
     }
     public override void Activate()
     {
