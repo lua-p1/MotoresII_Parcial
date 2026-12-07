@@ -6,12 +6,10 @@ public class PlayerFlicker : MonoBehaviour
     [Header("References")]
     [SerializeField] private PlayerHealth playerHealth;
     [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private ParticleSystem dmgParticles;
 
     [Header("Flicker Settings")]
-    [Tooltip("Intervalo en segundos entre cada parpadeo")]
     [SerializeField] private float flickerInterval = 0.08f;
-
-    [Tooltip("Color y transparencia (canal A) durante el parpadeo")]
     [SerializeField] private Color flickerColor = new Color(1f, 0f, 0f, 0.5f);
 
     private Coroutine _flickerCoroutine;
@@ -21,6 +19,15 @@ public class PlayerFlicker : MonoBehaviour
     {
         if (playerHealth == null) playerHealth = GetComponent<PlayerHealth>();
         if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+
+        if (dmgParticles == null)
+        {
+            Transform particlesTransform = transform.Find("Dmg_Particles");
+            if (particlesTransform != null)
+            {
+                dmgParticles = particlesTransform.GetComponent<ParticleSystem>();
+            }
+        }
 
         if (spriteRenderer != null)
         {
@@ -50,6 +57,8 @@ public class PlayerFlicker : MonoBehaviour
 
     private void StartFlicker(float duration)
     {
+        PlayDamageParticles();
+
         if (_flickerCoroutine != null) StopCoroutine(_flickerCoroutine);
         _flickerCoroutine = StartCoroutine(FlickerRoutine(duration));
     }
@@ -62,6 +71,14 @@ public class PlayerFlicker : MonoBehaviour
             _flickerCoroutine = null;
         }
         ResetColor();
+    }
+
+    private void PlayDamageParticles()
+    {
+        if (dmgParticles != null)
+        {
+            dmgParticles.Play();
+        }
     }
 
     private IEnumerator FlickerRoutine(float duration)

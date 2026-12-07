@@ -7,10 +7,12 @@ public class EnemyView : IObserver<EnemyEvent>
     private Transform _transform;
     private Animator _animator;
     private Dictionary<EnemyEvent, Action> _actions;
+    private ParticleSystem _dieParticles;
     public EnemyView(EnemyBase user)
     {
         _transform = user.transform;
         _animator = user.GetComponent<Animator>();
+        _dieParticles = user.GetComponentInChildren<ParticleSystem>();
         _actions = new Dictionary<EnemyEvent, Action>();
         FillDictionary();
     }
@@ -69,6 +71,8 @@ public class EnemyView : IObserver<EnemyEvent>
     {
         if (_animator == null) return;
         _animator.SetTrigger("OnDeath");
+        if (_dieParticles == null) return;
+        _dieParticles.Play();
     }
     protected virtual void ResetView()
     {
