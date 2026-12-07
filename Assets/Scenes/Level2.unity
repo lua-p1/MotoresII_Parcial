@@ -28114,7 +28114,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 747293b03676f9045b585ac1fb2fe099, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  targetEnemiesToKill: 35
+  targetEnemiesToKill: 1
 --- !u!1 &2075796550
 GameObject:
   m_ObjectHideFlags: 0
