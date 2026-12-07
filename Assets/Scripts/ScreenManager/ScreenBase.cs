@@ -1,6 +1,7 @@
 using UnityEngine;
 public class ScreenBase : MonoBehaviour, IScreen
 {
+    public virtual bool HidesPreviousScreen => false;
     public virtual void BTN_Back()
     {
         ScreenManager.Instance.Pop();
