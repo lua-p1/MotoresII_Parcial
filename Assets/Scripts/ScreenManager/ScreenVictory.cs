@@ -9,6 +9,7 @@ public class ScreenVictory : ScreenEnd
     public override void Activate()
     {
         base.Activate();
+        //Cada vez que se muestra la pantalla, habilito o deshabilito el boton segun si hay siguiente nivel
         nextLevelButton.interactable = SceneLoader.Instance.HasNextScene();
     }
     //Igual que Restart: jugar cuesta 1 de energia
