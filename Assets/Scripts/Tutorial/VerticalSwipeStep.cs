@@ -1,9 +1,10 @@
 using System.Collections;
 using UnityEngine;
 //Paso del tutorial que ensena el swipe vertical. Se usa dos veces en la escena:
-//- swipeUp = true  -> cartel con la mano subiendo, termina cuando swipea arriba (salta)
-//- swipeUp = false -> cartel con la mano bajando, termina cuando swipea abajo (baja de la plataforma)
-//El cartel pausa el juego y se cierra solo cuando el jugador apoya el dedo (ScreenSwipeHint).
+//- swipeUp = true  -> cartel con la mano subiendo (saltar). Sale cuando el player esta parado en una plataforma.
+//- swipeUp = false -> cartel con la mano bajando (bajar). Sale cuando esta parado en una plataforma que se puede atravesar.
+//El cartel pausa el juego y se cierra con cualquier toque (ScreenSwipeHint). Cuando se cierra, el paso termina
+//haga el swipe que haga el jugador (ese mismo swipe le llega al player y lo mueve).
 public class VerticalSwipeStep : TutorialStep
 {
     [Tooltip("true = swipe arriba (saltar), false = swipe abajo (bajar de la plataforma)")]
@@ -17,17 +18,15 @@ public class VerticalSwipeStep : TutorialStep
     {
         _routine = StartCoroutine(ShowHintRoutine());
     }
-    //Espero el delay y a que el player este parado donde el gesto sirve, me suscribo al swipe y muestro el cartel
+    //Espero el delay y a que el player este parado donde el gesto sirve, muestro el cartel y espero a que lo cierre
     private IEnumerator ShowHintRoutine()
     {
         yield return new WaitForSeconds(showDelay);
         yield return new WaitUntil(CanShowHint);
-        if (swipeUp)
-            EventManager.OnSwipeUp += HandleSwipe;
-        else
-            EventManager.OnSwipeDown += HandleSwipe;
         ScreenManager.Instance.Push(hintScreen);
+        yield return new WaitUntil(IsHintClosed);
         _routine = null;
+        Complete();
     }
     //Solo si se esta jugando, no hay pausa ni otro cartel abierto y el player esta parado en una plataforma
     //Para bajar, ademas, la plataforma se tiene que poder atravesar
@@ -44,17 +43,14 @@ public class VerticalSwipeStep : TutorialStep
     {
         return playerGround.CurrentPlatform != null && !playerGround.CurrentPlatform.CompareTag(Tags.SolidGround);
     }
-    //El jugador hizo el swipe pedido: este paso termina
-    private void HandleSwipe()
+    //El cartel se cierra solo al apoyar el dedo (ScreenSwipeHint): cuando ya no esta en el stack, se cerro
+    private bool IsHintClosed()
     {
-        Complete();
+        return !ScreenManager.Instance.StackContainsType<ScreenSwipeHint>();
     }
-    //Me desuscribo de los dos (-= de algo que no esta no hace nada)
-    //y freno la corrutina si el paso se corta antes de mostrar el cartel
+    //Si el paso se corta antes de que se cierre el cartel (cambio de escena), freno la corrutina
     protected override void OnEnd()
     {
-        EventManager.OnSwipeUp -= HandleSwipe;
-        EventManager.OnSwipeDown -= HandleSwipe;
         if (_routine != null)
         {
             StopCoroutine(_routine);

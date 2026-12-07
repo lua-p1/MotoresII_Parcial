@@ -12,4 +12,5 @@ public static class ScreenNames
     public const string TutorialHeartsHint = "TutorialHeartsHintScreen";
     public const string TutorialJumpHint = "TutorialJumpHintScreen";
     public const string TutorialDropHint = "TutorialDropHintScreen";
+    public const string TutorialGoalHint = "TutorialGoalHintScreen";
 }

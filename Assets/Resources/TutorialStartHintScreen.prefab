@@ -389,14 +389,7 @@ MonoBehaviour:
   m_text: 'SWIPE TO START!
 
 
-    Drag to move and attack
-
-
-    If you stand still,
-    they will hurt you.
-
-
-    Defeat 35 enemies to win!'
+    Drag to move'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a2932cd9f81fb614aba288a57c9026c1, type: 2}
   m_sharedMaterial: {fileID: 9021028681010262182, guid: a2932cd9f81fb614aba288a57c9026c1, type: 2}

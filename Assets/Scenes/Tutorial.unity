@@ -150,9 +150,7 @@ Transform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1867704780}
-  - {fileID: 2084205341}
   - {fileID: 1906790587}
-  - {fileID: 1250819591}
   - {fileID: 151584872}
   - {fileID: 1839024488}
   - {fileID: 1777000708}
@@ -1488,6 +1486,54 @@ Transform:
   - {fileID: 1133780366}
   m_Father: {fileID: 1839024488}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1001869843
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1001869844}
+  - component: {fileID: 1001869845}
+  m_Layer: 0
+  m_Name: 06_GoalHint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1001869844
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1001869843}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1694004876}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1001869845
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1001869843}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89e4f85cb2daaf64fbf9f958723378d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hintScreen: TutorialGoalHintScreen
+  showDelay: 1
+  spawners:
+  - {fileID: 1906790585}
 --- !u!1001 &1010363450
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -26481,65 +26527,6 @@ MonoBehaviour:
   _androidGameId: 800451715
   _placementId: BP_Interstitial_Android
   _testMode: 1
---- !u!1 &1250819590
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1250819591}
-  - component: {fileID: 1250819592}
-  m_Layer: 0
-  m_Name: ShooterSpawner
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!4 &1250819591
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1250819590}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.3425903, y: 2.6154785, z: -0.05588913}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 116791733}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1250819592
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1250819590}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b05da61384923d649b9031ada0ece40c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  shooterPrefab: {fileID: 797161402281957372, guid: 15b06d4a93257374f8950a4eb566eed1, type: 3}
-  poolSize: 5
-  maxAliveEnemies: 5
-  spawnInterval: 5
-  platforms:
-  - {fileID: 667843095}
-  - {fileID: 572134227}
-  - {fileID: 1705820172}
-  - {fileID: 1839682132}
-  heightOffset: 1
-  minEdgeMargin: 0.5
-  maxEdgeMargin: 4
-  player: {fileID: 0}
-  minDistanceToPlayer: 4
-  maxSpawnAttempts: 5
 --- !u!1 &1348465043
 GameObject:
   m_ObjectHideFlags: 0
@@ -27037,7 +27024,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 0 / 35
+  m_text: 0 / 10
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a2932cd9f81fb614aba288a57c9026c1, type: 2}
   m_sharedMaterial: {fileID: 9021028681010262182, guid: a2932cd9f81fb614aba288a57c9026c1, type: 2}
@@ -27310,6 +27297,7 @@ Transform:
   - {fileID: 1027530011}
   - {fileID: 207473754}
   - {fileID: 1922446045}
+  - {fileID: 1001869844}
   m_Father: {fileID: 1777000708}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1694004877
@@ -27330,6 +27318,7 @@ MonoBehaviour:
   - {fileID: 1027530012}
   - {fileID: 207473755}
   - {fileID: 1922446046}
+  - {fileID: 1001869845}
 --- !u!1 &1705820169
 GameObject:
   m_ObjectHideFlags: 0
@@ -28318,7 +28307,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 747293b03676f9045b585ac1fb2fe099, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  targetEnemiesToKill: 35
+  targetEnemiesToKill: 10
 --- !u!1 &2075796550
 GameObject:
   m_ObjectHideFlags: 0
@@ -28455,64 +28444,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2075796550}
   m_CullTransparentMesh: 1
---- !u!1 &2084205339
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2084205341}
-  - component: {fileID: 2084205340}
-  m_Layer: 0
-  m_Name: GhostSpawner
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!114 &2084205340
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2084205339}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5d47db487e1808b48ac893f6fcbd37da, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ghostPrefab: {fileID: 3781194448337594856, guid: 3ac3a1c50fc329844b5703cc4491bf76, type: 3}
-  poolSize: 10
-  maxAliveEnemies: 10
-  spawnInterval: 2
-  spawnPaddingX: 1.2
-  floors:
-  - {fileID: 667843095}
-  - {fileID: 572134227}
-  - {fileID: 1705820172}
-  - {fileID: 1839682132}
-  floorHeightOffset: 1
-  player: {fileID: 0}
-  minDistanceToPlayer: 4
-  maxSpawnAttempts: 5
---- !u!4 &2084205341
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2084205339}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2.4573364, y: 2.6235352, z: -0.8100014}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 116791733}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2138945285
 GameObject:
   m_ObjectHideFlags: 0
