@@ -4,6 +4,7 @@ using UnityEngine;
 // Cancelar usa BTN_Back (vuelve a la tienda).
 public class ScreenBuyConfirm : ScreenBase
 {
+    public override bool HidesPreviousScreen => true;
     [SerializeField] private TMP_Text questionText;
     public override void Activate()
     {
