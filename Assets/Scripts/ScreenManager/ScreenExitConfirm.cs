@@ -3,6 +3,7 @@ using UnityEngine;
 // Cancelar usa BTN_Back.
 public class ScreenExitConfirm : ScreenBase
 {
+    public override bool HidesPreviousScreen => true;
     public void BTN_ConfirmExit()
     {
         Application.Quit();

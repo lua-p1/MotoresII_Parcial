@@ -51,7 +51,11 @@ public class ScreenManager : MonoBehaviour
     {
         if (_screenStack.Count > 0)            // si hay alguna pantalla abierta...
         {
-            _screenStack.Peek().Deactivate();  // ...desactivo la de arriba de todo (sin sacarla del stack)
+            IScreen previous = _screenStack.Peek();
+            previous.Deactivate();             // ...desactivo la de arriba de todo (sin sacarla del stack)
+            //Si la nueva pide tapar a la anterior, la oculto aunque su Deactivate no lo haga (ej. ScreenMainMenu)
+            if (screen is ScreenBase newScreen && newScreen.HidesPreviousScreen && previous is ScreenBase previousScreen)
+                previousScreen.gameObject.SetActive(false);
         }
         _screenStack.Push(screen);             // meto la nueva screen arriba del stack
         screen.Activate();                     // la activo (polimorfismo: override propio o el de ScreenBase)
