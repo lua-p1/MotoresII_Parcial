@@ -27925,7 +27925,6 @@ GameObject:
   - component: {fileID: 1925455339}
   - component: {fileID: 1925455340}
   - component: {fileID: 1925455341}
-  - component: {fileID: 1925455342}
   m_Layer: 0
   m_Name: ScreenManager
   m_TagString: Untagged
@@ -27971,18 +27970,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d25019adce1a20e47a2595507d25cbb7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &1925455342
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1925455338}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 76f0e7ee3d3de424483603872aa17b62, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &1930608759

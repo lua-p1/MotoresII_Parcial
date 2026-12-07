@@ -5,10 +5,30 @@ public class PlayerInput : MonoBehaviour
     [SerializeField] private float swipeThreshold = 20f;
     private Vector2 _swipeStartPos;
     private bool _isSwiping = false;
+    private bool _isLocked = false;
+    private void OnEnable()                                                                 
+    {
+        EventManager.SubscribeToEvent(EventType.PlayerLocked, Lock);
+        EventManager.SubscribeToEvent(EventType.PlayerUnlocked, Unlock);
+    }
+    private void OnDisable()                                                                
+    {
+        EventManager.UnsubscribeToEvent(EventType.PlayerLocked, Lock);
+        EventManager.UnsubscribeToEvent(EventType.PlayerUnlocked, Unlock);
+    }
     void Update()
     {
-        if (GameManager.IsFinished) return;
+        if (GameManager.IsFinished || _isLocked) return;                                    
         DetectSwipe();
+    }
+    private void Lock(params object[] parameters)
+    {
+        _isLocked = true;
+        _isSwiping = false;
+    }                                                      
+    private void Unlock(params object[] parameters)
+    {
+        _isLocked = false;
     }
     private void DetectSwipe()
     {

@@ -42,6 +42,7 @@ public class PlayerMovement : MonoBehaviour , IPauseable
         EventManager.OnSwipeUp += Jump;
         EventManager.OnSwipeDown += AttemptDrop;
         EventManager.SubscribeToEvent(EventType.GameOver, HandleGameOver);
+        EventManager.SubscribeToEvent(EventType.PlayerLocked, HandleLocked);
     }
 
     void OnDisable()
@@ -50,6 +51,7 @@ public class PlayerMovement : MonoBehaviour , IPauseable
         EventManager.OnSwipeUp -= Jump;
         EventManager.OnSwipeDown -= AttemptDrop;
         EventManager.UnsubscribeToEvent(EventType.GameOver, HandleGameOver);
+        EventManager.UnsubscribeToEvent(EventType.PlayerLocked, HandleLocked);
     }
 
     void Update()
@@ -93,7 +95,13 @@ public class PlayerMovement : MonoBehaviour , IPauseable
         _rb.linearVelocity = Vector2.zero;
         UpdateWeaponState();
     }
-
+    //Lo dispara el tutorial: freno al player (solo en X, si esta en el aire sigue cayendo)
+    //Queda quieto hasta el proximo swipe, que lo maneja HandleHorizontalSwipe
+    private void HandleLocked(params object[] parameters)
+    {
+        _isStopped = true;
+        _rb.linearVelocity = new Vector2(0f, _rb.linearVelocity.y);
+    }
     private void HandleHorizontalSwipe(float direction)
     {
         _isStopped = false;
