@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 // Confirmacion para borrar los datos guardados. Se abre desde Opciones.
 // Cancelar usa BTN_Back (vuelve a Opciones).
 public class ScreenDeleteData : ScreenBase

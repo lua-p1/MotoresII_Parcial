@@ -1,6 +1,5 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 // Pantalla final (Game Over / Victoria). Se carga desde Resources con el ScreenManager.
 public class ScreenEnd : ScreenBase
 {

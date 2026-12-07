@@ -56,11 +56,11 @@ public class SceneLoader : MonoBehaviour
         }
         loadingBar.fillAmount = 1f;
         //Ahora si: activo la escena nueva y espero a que termine de aparecer
-        op.allowSceneActivation = true;
-        while (!op.isDone)
+        op.allowSceneActivation = true; //le doy permiso a Unity para cambiar de escena
+        while (!op.isDone)//espero a que termine el cambio
             yield return null;
-        ShowLoading(false);
-        _isLoading = false;
+        ShowLoading(false);//recien ahora saco la pantalla negra
+        _isLoading = false;//ya se puede volver a cargar otra escena
     }
     //Muestra u oculta la pantalla de carga. Mientras se ve, bloquea los clicks a los botones de atras
     private void ShowLoading(bool show)
