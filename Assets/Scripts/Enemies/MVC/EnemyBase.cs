@@ -15,6 +15,8 @@ public abstract class EnemyBase : MonoBehaviour, IPauseable, IObserver<EnemyEven
     [Header("Death")]
     [Tooltip("Segundos antes de volver al pool (para la animacion de muerte). 0 = al instante")]
     [SerializeField] private float deathAnimationDuration = 0f;
+    [Tooltip("particulas de muerte")]
+    [SerializeField] private ParticleSystem _dieParticles;
     private EnemyModel _model;
     private EnemyView _view;
     private EnemyController _controller;
