@@ -2833,6 +2833,30 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7382068759409064467, guid: 210ef6e2e8d5d604e8f2a79afea56000, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7382068759409064467, guid: 210ef6e2e8d5d604e8f2a79afea56000, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7382068759409064467, guid: 210ef6e2e8d5d604e8f2a79afea56000, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7382068759409064467, guid: 210ef6e2e8d5d604e8f2a79afea56000, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7382068759409064467, guid: 210ef6e2e8d5d604e8f2a79afea56000, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7382068759409064467, guid: 210ef6e2e8d5d604e8f2a79afea56000, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8898085724617511594, guid: 210ef6e2e8d5d604e8f2a79afea56000, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
