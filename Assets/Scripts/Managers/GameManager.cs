@@ -4,6 +4,7 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance { get; private set; }
     public enum GameState { WaitingToStart, Playing, GameOver, Victory }
     public GameState CurrentState { get; private set; }
+    [SerializeField] private bool autoStart = false;
     // Sin GameManager (ej. probando una escena suelta) se considera que se esta jugando
     public static bool IsPlaying => Instance == null || Instance.CurrentState == GameState.Playing;
     // El nivel ya termino (se gano o se perdio)
@@ -27,6 +28,9 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         CurrentState = GameState.WaitingToStart;
+        //En los niveles normales arranca de una; en el Tutorial espera el primer swipe (StartHintStep)
+        if (autoStart)
+            StartGame();
     }
     public void StartGame()
     {
