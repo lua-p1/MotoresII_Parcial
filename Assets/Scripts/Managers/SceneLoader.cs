@@ -68,4 +68,31 @@ public class SceneLoader : MonoBehaviour
         loadingGroup.alpha = show ? 1f : 0f;
         loadingGroup.blocksRaycasts = show;
     }
+    //Devuelve true si hay una escena despues de la actual en el Build Settings.
+    //SceneManager.GetActiveScene() obtiene la escena activa (en la que estoy).
+    //.buildIndex obtiene su numero de orden en el Build Settings.
+    //+ 1 calcula el indice de la siguiente escena.
+    //nextIndex < SceneManager.sceneCountInBuildSettings compara con la cantidad total de escenas.
+    //Ej: tengo las escenas 0, 1, 2, 3 -> son 4 escenas y el ultimo indice es 3.
+    //    Si estoy en la 2 -> nextIndex = 3 -> 3 < 4 = true  (hay siguiente)
+    //    Si estoy en la 3 -> nextIndex = 4 -> 4 < 4 = false (es la ultima)
+    public bool HasNextScene()
+    {
+        int nextIndex = SceneManager.GetActiveScene().buildIndex + 1;
+        return nextIndex < SceneManager.sceneCountInBuildSettings;
+    }
+    //Carga la escena que sigue en el Build Settings (la usa el boton Next Level).
+    public void LoadNextScene()
+    {
+        //Obtengo el indice de la siguiente escena
+        int nextIndex = SceneManager.GetActiveScene().buildIndex + 1;
+        //SceneUtility.GetScenePathByBuildIndex() recibe el indice de una escena y devuelve su ruta dentro del proyecto.
+        //Ej:-> "Assets/Scenes/Level2.unity"
+        string scenePath = SceneUtility.GetScenePathByBuildIndex(nextIndex);
+        //System.IO.Path.GetFileNameWithoutExtension() extrae el nombre del archivo sin carpetas ni extension.
+        //Ej: "Assets/Scenes/Level2.unity" -> "Level2"
+        string sceneName = System.IO.Path.GetFileNameWithoutExtension(scenePath);
+        //Cargo la escena por nombre con el LoadScene de siempre. Ej: LoadScene("Level2")
+        LoadScene(sceneName);
+    }
 }
