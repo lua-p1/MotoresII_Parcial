@@ -4,13 +4,15 @@ using UnityEngine;
 //y la mano se va con ella. Este paso solo espera ese GameStart para avisarle al manager que termino.
 public class StartHintStep : TutorialStep
 {
-    [Tooltip("Nombre del prefab de la hint en Assets/Resources (ver ScreenNames)")]
     [SerializeField] private string hintScreen = ScreenNames.TutorialStartHint;
+    //suscribo el gameStart(cuando hago el primer swipe) al HandleGameStart
+    //pusheo la screen de hint para que aparezca la mano explicando el swipe
     protected override void OnBegin()
     {
         EventManager.SubscribeToEvent(EventType.GameStart, HandleGameStart);
         ScreenManager.Instance.Push(hintScreen);
     }
+    //me desuscribo del gameStart para no recibir mas eventos y que no me llame HandleGameStart despues de que este paso termino
     protected override void OnEnd()
     {
         EventManager.UnsubscribeToEvent(EventType.GameStart, HandleGameStart);

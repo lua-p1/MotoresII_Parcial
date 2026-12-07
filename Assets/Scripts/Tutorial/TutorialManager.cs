@@ -3,9 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 //Ejecuta los pasos del tutorial en orden, uno por uno.
-//Los pasos se cargan por Inspector: el orden de la lista es el orden del tutorial.
-//Es Observer de los pasos (como el EnemyBase con el Model): se suscribe solo al paso que esta corriendo
-//y cuando ese paso avisa StepCompleted pasa al siguiente. No conoce ningun paso concreto.
+//Cada step, al terminar, llama a Complete() -> notifica StepCompleted -> lo recibo en Notify y paso al siguiente step.
 public class TutorialManager : MonoBehaviour, IObserver<TutorialEvent>
 {
     [SerializeField] private List<TutorialStep> steps = new List<TutorialStep>();
@@ -17,18 +15,19 @@ public class TutorialManager : MonoBehaviour, IObserver<TutorialEvent>
         _actions = new Dictionary<TutorialEvent, Action>();
         FillDictionary();
     }
-    //Recibe todos los eventos del paso, pero solo reacciona a los que estan en el diccionario
     private void FillDictionary()
     {
         _actions.Add(TutorialEvent.StepCompleted, NextStep);
     }
-    //Espero un frame: el ScreenManager pushea la pantalla base en su Start
+    //Espero un frame: el ScreenManager pushea la pantalla base (ScreenGameplay) en su Start.
+    //Si pusheo la hint antes, la base queda arriba de ella y la desactiva.
     private IEnumerator Start()
     {
         yield return null;
         NextStep();
     }
-    //Me desuscribo del paso que termino, me suscribo al siguiente y lo arranco
+    //Me desuscribo del step actual, avanzo _currentIndex, me suscribo al siguiente y le hago Begin().
+    //Si no hay mas steps, _currentStep queda en null y el tutorial termino.
     private void NextStep()
     {
         if (_currentStep != null)
@@ -37,17 +36,19 @@ public class TutorialManager : MonoBehaviour, IObserver<TutorialEvent>
         if (_currentIndex >= steps.Count)
         {
             _currentStep = null;
-            return; //termino el tutorial
+            return;
         }
         _currentStep = steps[_currentIndex];
         _currentStep.Subscribe(this);
         _currentStep.Begin();
     }
+    //Lo llama el step actual (Observer): busco la accion del evento en el diccionario (FillDictionary) y la ejecuto -> StepCompleted = NextStep
     public void Notify(TutorialEvent action)
     {
         if (_actions.ContainsKey(action))
             _actions[action].Invoke();
     }
+    //Si se destruye el manager (cambio de escena) con un step en curso, me desuscribo
     private void OnDestroy()
     {
         if (_currentStep != null)
