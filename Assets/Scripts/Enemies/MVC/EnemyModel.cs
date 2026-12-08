@@ -51,7 +51,6 @@ public class EnemyModel : IObservable<EnemyEvent>
         //Avisa a todos los observers, solo reacciona el EnemyView
         NotifyObservers(_direction > 0 ? EnemyEvent.FaceRight : EnemyEvent.FaceLeft);
     }
-
     //Si es invulnerable o esta muerto volve, sino matalo
     public bool TryKillByWeapon()
     {
@@ -87,6 +86,5 @@ public class EnemyModel : IObservable<EnemyEvent>
         _enemyObservers.NotifyObservers(action);
     }
     public bool IsDead => _isDead;
-    public float Direction => _direction;
     public int DamageToPlayer => _damageToPlayer;
 }

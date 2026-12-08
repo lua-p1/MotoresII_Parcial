@@ -1,6 +1,8 @@
 using System;
 using TMPro;
 using UnityEngine;
+//Energia del HUD (prefab StaminaHUD, en MainMenu). Escucha StaminaChanged (lo manda StaminaManager)
+//y muestra "actual/maximo" y cuanto falta para la proxima energia (mm:ss), o "Full" si esta llena.
 public class StaminaUI : MonoBehaviour
 {
     [SerializeField] private TMP_Text staminaText;

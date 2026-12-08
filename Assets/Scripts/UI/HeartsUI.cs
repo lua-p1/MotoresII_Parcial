@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+//Corazones del HUD (Tutorial, Level1 y Level2). Escucha PlayerHealthChanged (vida actual y maxima, la manda PlayerHealth).
+//Crea los corazones que falten con heartPrefab y pinta los llenos con fullColor y los vacios con emptyColor.
 public class HeartsUI : MonoBehaviour
 {
     [SerializeField] private Image heartPrefab;

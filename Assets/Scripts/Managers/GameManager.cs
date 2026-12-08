@@ -1,4 +1,6 @@
 using UnityEngine;
+//Controla el estado del nivel (WaitingToStart, Playing, GameOver, Victory) y lo cambia escuchando GameOver y LevelComplete.
+//Los demas scripts consultan GameManager.IsPlaying antes de actuar (enemigos, spawners, tutorial, boton de pausa).
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }

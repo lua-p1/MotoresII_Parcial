@@ -1,6 +1,9 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+//Tarjeta de un item de la tienda (prefab ShopItem, dentro de ShopScreen). Muestra icono, nombre, descripcion y precio.
+//Sin item queda bloqueada (lockedOverlay). Se refresca con CoinsChanged y StaminaChanged (el precio se apaga si no alcanza).
+//Buy: si no se puede comprar abre el popup del error; si se puede, lo elige en ShopManager y abre BuyConfirm.
 public class ShopUI : MonoBehaviour
 {
     [SerializeField] private ShopItemData item;

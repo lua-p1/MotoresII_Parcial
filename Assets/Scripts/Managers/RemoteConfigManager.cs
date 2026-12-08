@@ -4,6 +4,9 @@ using Unity.Services.Authentication;
 using Unity.Services.Core;
 using Unity.Services.RemoteConfig;
 using UnityEngine;
+//Valores del juego que se cambian desde Unity Remote Config sin sacar otra version (esta en las 4 escenas).
+//Al arrancar, si hay internet, inicializa Unity Services (login anonimo) y baja la config. Si falla o no hay internet,
+//cada propiedad devuelve su valor por defecto. Los usan CurrencyManager, StaminaManager y AdsManager.
 public class RemoteConfigManager : MonoBehaviour
 {
     public struct UserAttributes { }

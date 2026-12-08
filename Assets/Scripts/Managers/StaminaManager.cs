@@ -1,6 +1,9 @@
 using System;
 using System.Collections;
 using UnityEngine;
+//Energia para jugar: maximo 3 y cada nivel cuesta 1 (UseStamina). Se recarga 1 cada SecondsToRecover (Remote Config),
+//tambien con el juego cerrado: guarda en PlayerPrefs cuanta energia hay y a que hora llega la proxima.
+//Avisa los cambios con el evento StaminaChanged (lo escucha StaminaUI). AddStamina lo usan AdsManager y la tienda.
 public class StaminaManager : MonoBehaviour
 {
     public static StaminaManager Instance { get; private set; }

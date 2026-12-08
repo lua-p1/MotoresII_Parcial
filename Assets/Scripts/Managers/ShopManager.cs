@@ -1,4 +1,6 @@
 using UnityEngine;
+//Tienda (solo en MainMenu). ShopUI guarda el item elegido con SelectItem y abre ScreenBuyConfirm,
+//que lo compra con TryBuy: si el item se puede aplicar y alcanzan las monedas, las gasta (CurrencyManager) y aplica el item.
 public class ShopManager : MonoBehaviour
 {
     public static ShopManager Instance { get; private set; }
