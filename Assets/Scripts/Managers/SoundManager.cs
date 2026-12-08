@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
+//Sonidos del juego (esta en las 4 escenas). En el Inspector cada SoundId se relaciona con un AudioClip (lista sounds).
+//Reproduce el efecto de cada evento (GameStart, PlayerJumped, PlayerDamaged, EnemyKilled, GameOver, LevelComplete).
+//La musica va en loop en otro AudioSource: baja el volumen en pausa (IPauseable) y se corta al ganar o perder.
 public enum SoundId
 {
     GameStart, Jump, PlayerHurt, EnemyDeath, GameOver, Victory
@@ -23,12 +26,11 @@ public class SoundManager : MonoBehaviour , IPauseable
     [SerializeField] private float musicVolume = 0.4f;
     [Range(0f, 1f)]
     [SerializeField] private float pausedMusicMultiplier = 0.5f;
-    [Header("Mixer")]                                          
+    [Header("Mixer")]
     [SerializeField] private AudioMixerGroup musicGroup;
     [SerializeField] private AudioMixerGroup sfxGroup;
     private AudioSource _sfxSource;
     private AudioSource _musicSource;
-
     //cada SoundId esta relacionado con un AudioClip
     private Dictionary<SoundId, AudioClip> _clips = new Dictionary<SoundId, AudioClip>();
     private void Awake()

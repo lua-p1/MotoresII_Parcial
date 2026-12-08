@@ -7,4 +7,3 @@ public class GhostEnemyFactory : Factory<GhostEnemy>
         _parent = parent;
     }
 }
-

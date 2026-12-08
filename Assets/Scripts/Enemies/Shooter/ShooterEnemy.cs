@@ -23,7 +23,6 @@ public class ShooterEnemy : PatrolEnemy
     private ShooterController _shooterController;
     private Transform _player;
     private ProjectileService _projectiles;
-
     //Antes del Awake del padre preparo lo que necesita el Controller, que se crea adentro de base.Awake:
     //el player y el pool de balas.
     protected override void Awake()

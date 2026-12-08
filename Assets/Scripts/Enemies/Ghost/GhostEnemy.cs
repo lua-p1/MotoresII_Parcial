@@ -24,7 +24,6 @@ public class GhostEnemy : EnemyBase
     [SerializeField] private float chanceToPickPlayerFloor = 0.6f;
     //Cuanto tarda en llegar al piso nuevo (mas alto = mas lento y suave)
     [SerializeField] private float smoothTime = 0.7f;
-
     //Metodo propio para inicializarse con su estrategia de movimiento.
     //Lo llama GhostEnemyService cuando saca el fantasma del pool.
     //Crea el FloorWaveMovement con los datos que le llegan del spawner (posicion, direccion,

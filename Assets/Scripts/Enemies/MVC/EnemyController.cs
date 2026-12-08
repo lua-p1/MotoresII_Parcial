@@ -20,7 +20,6 @@ public class EnemyController
         _model.SetDirection(_movement.Direction);
         _model.StartMoving();
     }
-
     //Lo llama el EnemyBase en cada Update
     public void Tick()
     {
@@ -31,7 +30,6 @@ public class EnemyController
         //Le paso la direccion al Model: si cambio, notifica y la View flipea
         _model.SetDirection(_movement.Direction);
     }
-
     //Lo llama el EnemyBase desde OnTriggerEnter2D
     public void HandleTrigger(Collider2D collision)
     {

@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+//Monedas del HUD (prefab CurrencyHUD, en las 4 escenas). Escucha CoinsChanged (lo manda CurrencyManager) y muestra cuantas hay.
 public class CurrencyUI : MonoBehaviour
 {
     [SerializeField] private TMP_Text coinsText;

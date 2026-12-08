@@ -1,5 +1,7 @@
 using TMPro;
 using UnityEngine;
+//Contador de enemigos del HUD (Tutorial, Level1 y Level2). Escucha EnemyCountChanged (lo manda LevelManager)
+//y muestra "derrotados / objetivo", por ejemplo 3 / 10
 public class KillCounterUI : MonoBehaviour
 {
     [SerializeField] private TMP_Text counterText;

@@ -1,4 +1,6 @@
 using UnityEngine;
+//Monedas del jugador (se guardan en PlayerPrefs). Al ganar un nivel suma CoinsPerWin (Remote Config).
+//ShopManager las gasta con SpendCoins. Avisa los cambios con el evento CoinsChanged (lo escuchan CurrencyUI y ShopUI).
 public class CurrencyManager : MonoBehaviour
 {
     public static CurrencyManager Instance { get; private set; }

@@ -104,7 +104,6 @@ public abstract class EnemyBase : MonoBehaviour, IPauseable, IObserver<EnemyEven
         if (!CanAct) return;
         _controller.HandleTrigger(collision);
     }
-
     // Se llama cuando muere el enemigo
     //Desactiva el collider y avisa a los scripts en general que murio
     protected virtual void OnEnemyDeath()

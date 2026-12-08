@@ -4,4 +4,3 @@ public interface IState
     public void OnUpdate();
     public void OnExit();
 }
-
