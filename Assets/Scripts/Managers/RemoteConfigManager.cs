@@ -6,8 +6,8 @@ using Unity.Services.RemoteConfig;
 using UnityEngine;
 public class RemoteConfigManager : MonoBehaviour
 {
-    public struct userAttributes { }
-    public struct appAttributes { }
+    public struct UserAttributes { }
+    public struct AppAttributes { }
     public static int CoinsPerWin => RemoteConfigService.Instance.appConfig.GetInt("coinsPerWin", 100);
     public static float SecondsToRecover => RemoteConfigService.Instance.appConfig.GetFloat("secondsToRecover", 300f);
     public static int AdCompletedReward => RemoteConfigService.Instance.appConfig.GetInt("adCompletedReward", 3);
@@ -22,7 +22,7 @@ public class RemoteConfigManager : MonoBehaviour
                 await InitializeRemoteConfig();
             }
             RemoteConfigService.Instance.FetchCompleted += OnFetchCompleted;
-            RemoteConfigService.Instance.FetchConfigs(new userAttributes(), new appAttributes());
+            RemoteConfigService.Instance.FetchConfigs(new UserAttributes(), new AppAttributes());
         }
         catch (Exception e)
         {

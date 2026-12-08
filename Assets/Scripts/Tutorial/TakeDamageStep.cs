@@ -5,7 +5,6 @@ using UnityEngine;
 //El cartel se cierra solo al apoyar el dedo (ScreenSwipeHint) y el player vuelve a moverse.
 public class TakeDamageStep : TutorialStep
 {
-
     [SerializeField] private TutorialEnemySpawner spawner;
     [SerializeField] private string hintScreen = ScreenNames.TutorialHeartsHint;
     [SerializeField] private float spawnDelay = 1f;
@@ -25,10 +24,10 @@ public class TakeDamageStep : TutorialStep
         spawner.SpawnInFrontOfPlayer();
         _routine = null;
     }
-    //Solo si se esta jugando, el player esta parado en una plataforma y no esta abierta la pausa
+    //Solo si el juego esta libre (IsGameFree) y el player esta parado en una plataforma
     private bool CanSpawn()
     {
-        return GameManager.IsPlaying && spawner.CanSpawn && !ScreenManager.Instance.StackContainsType<ScreenPause>();
+        return IsGameFree() && spawner.CanSpawn;
     }
     //El enemigo lastimo al player: me desuscribo (solo me importa el primer golpe) y sigo en ShowHintRoutine
     private void HandlePlayerDamaged(params object[] parameters)
@@ -42,7 +41,7 @@ public class TakeDamageStep : TutorialStep
     {
         yield return null;
         spawner.DespawnCurrent();
-        //Si ese golpe lo mato ya esta la pantalla de GameOver: no le pongo el cartel encima
+        //Por las dudas: si ese golpe fue el ultimo corazon no pongo el cartel encima del GameOver
         if (GameManager.IsPlaying)
             ScreenManager.Instance.Push(hintScreen);
         _routine = null;

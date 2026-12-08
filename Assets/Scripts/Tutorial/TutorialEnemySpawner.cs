@@ -36,7 +36,7 @@ public class TutorialEnemySpawner : MonoBehaviour
         float maxX = bounds.max.x - edgeMargin;
         float spawnY = bounds.max.y + heightOffset;
         //Enfrente = hacia donde mira el player (el signo de su escala en X, igual que WallDetector)
-        //sing devuelve simepre un numnero entre -1 y 1, asi que si el player esta mirando hacia la derecha (scale.x > 0) devuelve 1, y si mira hacia la izquierda (scale.x < 0) devuelve -1
+        //Mathf.Sign devuelve exactamente 1 o -1: si el player mira a la derecha (scale.x > 0) da 1, y si mira a la izquierda (scale.x < 0) da -1
         float side = Mathf.Sign(player.localScale.x);
         Vector2 spawnPos = new Vector2(player.position.x + side * distanceToPlayer, spawnY);
         //Si enfrente se sale de la plataforma, probamos del otro lado del player.

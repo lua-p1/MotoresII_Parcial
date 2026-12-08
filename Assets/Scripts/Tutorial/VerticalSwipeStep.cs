@@ -28,13 +28,11 @@ public class VerticalSwipeStep : TutorialStep
         _routine = null;
         Complete();
     }
-    //Solo si se esta jugando, no hay pausa ni otro cartel abierto y el player esta parado en una plataforma
+    //Solo si el juego esta libre (IsGameFree) y el player esta parado en una plataforma.
     //Para bajar, ademas, la plataforma se tiene que poder atravesar
     private bool CanShowHint()
     {
-        if (!GameManager.IsPlaying) return false;
-        if (ScreenManager.Instance.StackContainsType<ScreenPause>()) return false;
-        if (ScreenManager.Instance.StackContainsType<ScreenSwipeHint>()) return false;
+        if (!IsGameFree()) return false;
         if (!playerGround.IsGrounded) return false;
         return swipeUp || CanDrop();
     }
@@ -42,11 +40,6 @@ public class VerticalSwipeStep : TutorialStep
     private bool CanDrop()
     {
         return playerGround.CurrentPlatform != null && !playerGround.CurrentPlatform.CompareTag(Tags.SolidGround);
-    }
-    //El cartel se cierra solo al apoyar el dedo (ScreenSwipeHint): cuando ya no esta en el stack, se cerro
-    private bool IsHintClosed()
-    {
-        return !ScreenManager.Instance.StackContainsType<ScreenSwipeHint>();
     }
     //Si el paso se corta antes de que se cierre el cartel (cambio de escena), freno la corrutina
     protected override void OnEnd()

@@ -11,7 +11,7 @@ using UnityEngine;
 //- Menu: MenuScreenRoot devuelve directamente un ScreenBase (el ScreenMainMenu).
 //- Nivel: GameplayScreenRoot recibe un Transform y devuelve un ScreenGameplay armado con el.
 //El ScreenRoot de cada escena se asigna por inspector en _root
-//(MenuScreenRoot en MainMenu, GameplayScreenRoot en Level1).
+//(MenuScreenRoot en MainMenu, GameplayScreenRoot en Tutorial, Level1 y Level2).
 //La ventaja -> el ScreenManager no se toca mas; cada escena arma su ScreenRoot como quiera.
 //La unica condicion: devolver siempre un IScreen. (PD: ScreenBase es un IScreen :D)
 public class ScreenManager : MonoBehaviour

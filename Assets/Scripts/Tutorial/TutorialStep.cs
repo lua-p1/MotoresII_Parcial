@@ -34,6 +34,19 @@ public abstract class TutorialStep : MonoBehaviour, IObservable<TutorialEvent>
         _isRunning = false;
         OnEnd();
     }
+    //Condiciones comunes de los pasos (las usan en sus WaitUntil):
+    //True si se esta jugando y no hay ninguna pantalla encima (ni la pausa ni otro cartel del tutorial)
+    protected bool IsGameFree()
+    {
+        if (!GameManager.IsPlaying) return false;
+        if (ScreenManager.Instance.StackContainsType<ScreenPause>()) return false;
+        return !ScreenManager.Instance.StackContainsType<ScreenSwipeHint>();
+    }
+    //El cartel se cierra solo al apoyar el dedo (ScreenSwipeHint): cuando ya no esta en el stack, se cerro
+    protected bool IsHintClosed()
+    {
+        return !ScreenManager.Instance.StackContainsType<ScreenSwipeHint>();
+    }
     public void Subscribe(IObserver<TutorialEvent> observer)
     {
         _observers.Subscribe(observer);

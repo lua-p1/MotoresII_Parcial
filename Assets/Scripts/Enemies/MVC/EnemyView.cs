@@ -5,7 +5,8 @@ using UnityEngine;
 public class EnemyView : IObserver<EnemyEvent>
 {
     private Transform _transform;
-    private Animator _animator;
+    //protected: lo usan tambien los hijos (ej: ShooterView para sus triggers de Aim y Shoot)
+    protected Animator _animator;
     private Dictionary<EnemyEvent, Action> _actions;
     private ParticleSystem _dieParticles;
     public EnemyView(EnemyBase user)
@@ -55,7 +56,7 @@ public class EnemyView : IObserver<EnemyEvent>
         _transform.localScale = scale;
     }
     //Booleano para ver si se reproduce la animacion de movimiento
-    private void SetMoving(bool isMoving)
+    protected void SetMoving(bool isMoving)
     {
         if (_animator == null) return;
         _animator.SetBool("IsMoving", isMoving);

@@ -7,7 +7,6 @@ using UnityEngine;
 //- Shoot: vuelve a su color normal.
 public class ShooterView : EnemyView
 {
-    private Animator _animator;
     private SpriteRenderer _spriteRenderer;
     //Color con el que arranca el sprite (el del prefab)
     private Color _originalColor;
@@ -19,7 +18,6 @@ public class ShooterView : EnemyView
     //Despues aca guardo lo que necesita el Tirador y lleno su diccionario.
     public ShooterView(EnemyBase user, Color aimColor) : base(user)
     {
-        _animator = user.GetComponent<Animator>();
         _spriteRenderer = user.GetComponent<SpriteRenderer>();
         if (_spriteRenderer != null) _originalColor = _spriteRenderer.color;
         _aimColor = aimColor;
@@ -61,12 +59,6 @@ public class ShooterView : EnemyView
     {
         if (_spriteRenderer == null) return;
         _spriteRenderer.color = color;
-    }
-    //Frena la animacion de caminar mientras apunta (cuando vuelve a patrullar, el EnemyView la prende con Move)
-    private void SetMoving(bool isMoving)
-    {
-        if (_animator == null) return;
-        _animator.SetBool("IsMoving", isMoving);
     }
     //Activa un trigger del Animator
     private void SetTrigger(string triggerName)

@@ -30,6 +30,15 @@ public class SceneLoader : MonoBehaviour
     public void LoadScene(string sceneName)
     {
         if (_isLoading) return;
+        //Si la escena no existe o no esta en el Build Settings, aviso y no cargo nada
+        //(si no, LoadSceneAsync devuelve null y la pantalla de carga queda trabada en negro)
+        //Application.CanStreamedLevelBeLoaded(sceneName) es un metodo de Unity que comprueba si una escena puede cargarse.
+        //Es decir, verifica si una escena existe y esta incluida en los Build Settings del proyecto.
+        if (!Application.CanStreamedLevelBeLoaded(sceneName))
+        {
+            Debug.LogError($"SceneLoader: la escena '{sceneName}' no existe o no esta en el Build Settings.");
+            return;
+        }
         StartCoroutine(LoadSceneRoutine(sceneName));
     }
     //Para el boton Reintentar: vuelve a cargar la escena en la que estoy
@@ -89,7 +98,7 @@ public class SceneLoader : MonoBehaviour
         //SceneUtility.GetScenePathByBuildIndex() recibe el indice de una escena y devuelve su ruta dentro del proyecto.
         //Ej:-> "Assets/Scenes/Level2.unity"
         string scenePath = SceneUtility.GetScenePathByBuildIndex(nextIndex);
-        //System.IO.Path.GetFileNameWithoutExtension() extrae el nombre del archivo sin carpetas ni extension.
+        //System.IO.Path.GetFileNameWithoutExtension() extrae el nombre del archivo sin carpetas (ruta) ni extension.
         //Ej: "Assets/Scenes/Level2.unity" -> "Level2"
         string sceneName = System.IO.Path.GetFileNameWithoutExtension(scenePath);
         //Cargo la escena por nombre con el LoadScene de siempre. Ej: LoadScene("Level2")

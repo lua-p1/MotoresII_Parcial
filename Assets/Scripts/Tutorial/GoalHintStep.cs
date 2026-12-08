@@ -17,27 +17,15 @@ public class GoalHintStep : TutorialStep
     private IEnumerator ShowHintRoutine()
     {
         //Primero espero a que se cierre el cartel anterior (el de los corazones) y recien ahi cuento el delay
-        yield return new WaitUntil(CanShowHint);
+        yield return new WaitUntil(IsGameFree);
         yield return new WaitForSeconds(showDelay);
         //Vuelvo a chequear por si en ese segundo abrieron la pausa
-        yield return new WaitUntil(CanShowHint);
+        yield return new WaitUntil(IsGameFree);
         ScreenManager.Instance.Push(hintScreen);
         yield return new WaitUntil(IsHintClosed);
         ActivateSpawners();
         _routine = null;
         Complete();
-    }
-    //Solo si se esta jugando y no hay pausa ni otro cartel abierto (el de los corazones del paso anterior)
-    private bool CanShowHint()
-    {
-        if (!GameManager.IsPlaying) return false;
-        if (ScreenManager.Instance.StackContainsType<ScreenPause>()) return false;
-        return !ScreenManager.Instance.StackContainsType<ScreenSwipeHint>();
-    }
-    //El cartel se cierra solo al apoyar el dedo (ScreenSwipeHint): cuando ya no esta en el stack, se cerro
-    private bool IsHintClosed()
-    {
-        return !ScreenManager.Instance.StackContainsType<ScreenSwipeHint>();
     }
     //Los prendo recien con el cartel cerrado: si los prendiera con el cartel abierto no quedarian pausados
     private void ActivateSpawners()

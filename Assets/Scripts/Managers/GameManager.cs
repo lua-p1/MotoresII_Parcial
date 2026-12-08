@@ -4,12 +4,13 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance { get; private set; }
     public enum GameState { WaitingToStart, Playing, GameOver, Victory }
     public GameState CurrentState { get; private set; }
+    [Tooltip("Si esta activado el nivel arranca solo. En el Tutorial va apagado: arranca con el primer swipe")]
     [SerializeField] private bool autoStart = false;
     // Sin GameManager (ej. probando una escena suelta) se considera que se esta jugando
     public static bool IsPlaying => Instance == null || Instance.CurrentState == GameState.Playing;
     // El nivel ya termino (se gano o se perdio)
     public static bool IsFinished => Instance != null && (Instance.CurrentState == GameState.GameOver || Instance.CurrentState == GameState.Victory);
-    void Awake()
+    private void Awake()
     {
         if (Instance == null)
         {
@@ -25,10 +26,10 @@ public class GameManager : MonoBehaviour
         EventManager.SubscribeToEvent(EventType.GameOver, GameOver);
         EventManager.SubscribeToEvent(EventType.LevelComplete, Victory);
     }
-    void Start()
+    private void Start()
     {
         CurrentState = GameState.WaitingToStart;
-        //En los niveles normales arranca de una; en el Tutorial espera el primer swipe (StartHintStep)
+        //En los niveles normales arranca solo; en el Tutorial espera el primer swipe (lo arranca PlayerInput)
         if (autoStart)
             StartGame();
     }

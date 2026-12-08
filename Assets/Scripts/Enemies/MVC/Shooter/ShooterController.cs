@@ -13,7 +13,7 @@ public class ShooterController : EnemyController
     private Transform _shooterTransform;
     private Transform _player;
     private ProjectileService _projectiles;
-    private FSM _fsm;
+    private FSM<ShooterState> _fsm;
     public ShooterController(ShooterModel model, GameObject owner, Transform player, ProjectileService projectiles)
         : base(model, owner)
     {
@@ -22,10 +22,10 @@ public class ShooterController : EnemyController
         _player = player;
         _projectiles = projectiles;
         //Creo la FSM y le cargo los 3 estados (cada uno recibe este controller para pedirle cosas)
-        _fsm = new FSM();
-        _fsm.AddState(FSM.StateID.Patrol, new ShooterPatrolState(this));
-        _fsm.AddState(FSM.StateID.Aim, new ShooterAimState(this, model.AimDuration));
-        _fsm.AddState(FSM.StateID.Reload, new ShooterReloadState(this, model.ReloadDuration));
+        _fsm = new FSM<ShooterState>();
+        _fsm.AddState(ShooterState.Patrol, new ShooterPatrolState(this));
+        _fsm.AddState(ShooterState.Aim, new ShooterAimState(this, model.AimDuration));
+        _fsm.AddState(ShooterState.Reload, new ShooterReloadState(this, model.ReloadDuration));
     }
     //Lo llama el ShooterEnemy en cada frame: el estado actual decide que hacer
     public void UpdateStates()
@@ -37,10 +37,10 @@ public class ShooterController : EnemyController
     //(aunque haya muerto mientras apuntaba)
     public void ResetStates()
     {
-        ChangeState(FSM.StateID.Patrol);
+        ChangeState(ShooterState.Patrol);
     }
     //Lo usan los estados para pasar de uno a otro
-    public void ChangeState(FSM.StateID state)
+    public void ChangeState(ShooterState state)
     {
         _fsm.ChangeState(state);
     }

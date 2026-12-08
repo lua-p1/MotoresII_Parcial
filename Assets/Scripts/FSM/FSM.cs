@@ -1,24 +1,20 @@
+using System;
 using System.Collections.Generic;
-//Maquina de estados: guarda los estados por ID, cual es el actual, y se encarga de cambiarlo.
-public class FSM
+//Maquina de estados generica: guarda los estados por ID, cual es el actual, y se encarga de cambiarlo.
+//T es el enum de estados de quien la use (ej: ShooterState), asi la FSM no conoce a ningun enemigo
+//y sirve para cualquiera sin modificarla.
+public class FSM<T> where T : Enum
 {
-    //Estados posibles de la FSM. Por ahora los usa el Tirador (ShooterController)
-    public enum StateID
-    {
-        Patrol,
-        Aim,
-        Reload,
-    }
-    private Dictionary<StateID, IState> _allStates = new Dictionary<StateID, IState>();
+    private Dictionary<T, IState> _allStates = new Dictionary<T, IState>();
     private IState _currentState;
     //Guarda un estado con su ID (si ya existe uno con ese ID, no hace nada)
-    public void AddState(StateID key, IState value)
+    public void AddState(T key, IState value)
     {
         if (_allStates.ContainsKey(key)) return;
         _allStates.Add(key, value);
     }
     //Sale del estado actual (si hay) y entra al nuevo
-    public void ChangeState(StateID key)
+    public void ChangeState(T key)
     {
         if (!_allStates.ContainsKey(key)) return;
         _currentState?.OnExit();

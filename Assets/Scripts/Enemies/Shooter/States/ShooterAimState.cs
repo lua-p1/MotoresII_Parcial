@@ -24,7 +24,7 @@ public class ShooterAimState : IState
         _timer -= Time.deltaTime;
         if (_timer > 0f) return;
         _controller.Shoot();
-        _controller.ChangeState(FSM.StateID.Reload);
+        _controller.ChangeState(ShooterState.Reload);
     }
     //No necesita hacer nada al salir
     public void OnExit() { }
