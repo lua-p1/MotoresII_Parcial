@@ -3,9 +3,8 @@ using UnityEngine;
 // Cancelar usa BTN_Back (vuelve a la pausa).
 public class ScreenMenuConfirm : ScreenBase
 {
-    [SerializeField] private string menuSceneName = "MainMenu";
     public void BTN_ConfirmMenu()
     {
-        SceneLoader.Instance.LoadScene(menuSceneName);
+        SceneLoader.Instance.LoadScene(SceneNames.MainMenu);
     }
 }
