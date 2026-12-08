@@ -41,6 +41,7 @@ public class TakeDamageStep : TutorialStep
     {
         yield return null;
         spawner.DespawnCurrent();
+        //Por las dudas: si ese golpe fue el ultimo corazon no pongo el cartel encima del GameOver
         if (GameManager.IsPlaying)
             ScreenManager.Instance.Push(hintScreen);
         _routine = null;
