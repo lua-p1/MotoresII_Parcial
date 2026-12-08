@@ -25,10 +25,10 @@ public class TakeDamageStep : TutorialStep
         spawner.SpawnInFrontOfPlayer();
         _routine = null;
     }
-    //Solo si se esta jugando, el player esta parado en una plataforma y no esta abierta la pausa
+    //Solo si el juego esta libre (IsGameFree) y el player esta parado en una plataforma
     private bool CanSpawn()
     {
-        return GameManager.IsPlaying && spawner.CanSpawn && !ScreenManager.Instance.StackContainsType<ScreenPause>();
+        return IsGameFree() && spawner.CanSpawn;
     }
     //El enemigo lastimo al player: me desuscribo (solo me importa el primer golpe) y sigo en ShowHintRoutine
     private void HandlePlayerDamaged(params object[] parameters)

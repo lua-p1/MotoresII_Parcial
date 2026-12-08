@@ -23,10 +23,10 @@ public class KillEnemyStep : TutorialStep
         ShowHint(side);
         _spawnRoutine = null;
     }
-    //Solo si se esta jugando, el player esta parado en una plataforma y no esta abierta la pausa
+    //Solo si el juego esta libre (IsGameFree) y el player esta parado en una plataforma
     private bool CanShowHint()
     {
-        return GameManager.IsPlaying && spawner.CanSpawn && !ScreenManager.Instance.StackContainsType<ScreenPause>();
+        return IsGameFree() && spawner.CanSpawn;
     }
     //Instancio el cartel yo (en vez de Push(string)) para poder decirle hacia que lado va la mano antes de mostrarlo
     private void ShowHint(float side)

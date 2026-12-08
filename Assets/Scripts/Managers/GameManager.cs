@@ -4,6 +4,7 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance { get; private set; }
     public enum GameState { WaitingToStart, Playing, GameOver, Victory }
     public GameState CurrentState { get; private set; }
+    [Tooltip("Si esta activado el nivel arranca solo. En el Tutorial va apagado: arranca con el primer swipe")]
     [SerializeField] private bool autoStart = false;
     // Sin GameManager (ej. probando una escena suelta) se considera que se esta jugando
     public static bool IsPlaying => Instance == null || Instance.CurrentState == GameState.Playing;

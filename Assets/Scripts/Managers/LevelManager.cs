@@ -28,6 +28,8 @@ public class LevelManager : MonoBehaviour
         if (!GameManager.IsPlaying)
             return;
         _currentEnemiesKilled++;
+        //Primero actualizo el contador (asi el HUD llega a 10/10) y despues aviso que se gano
+        EventManager.TriggerEvent(EventType.EnemyCountChanged, _currentEnemiesKilled, targetEnemiesToKill);
         // Comprueba si se alcanzo el objetivo
         if (_currentEnemiesKilled >= targetEnemiesToKill)
         {

@@ -13,7 +13,7 @@ public class ScreenOptions : ScreenBase
         volumeSlider.value = VolumeSettings.Load();   // muestra el volumen guardado
         volumeSlider.onValueChanged.AddListener(SetMasterVolume);
     }
-    public void SetMasterVolume(float value)
+    private void SetMasterVolume(float value)
     {
         VolumeSettings.Apply(audioMixer, value);
         VolumeSettings.Save(value);
