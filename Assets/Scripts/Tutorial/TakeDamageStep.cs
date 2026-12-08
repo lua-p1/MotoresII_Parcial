@@ -41,7 +41,6 @@ public class TakeDamageStep : TutorialStep
     {
         yield return null;
         spawner.DespawnCurrent();
-        //Si ese golpe lo mato ya esta la pantalla de GameOver: no le pongo el cartel encima
         if (GameManager.IsPlaying)
             ScreenManager.Instance.Push(hintScreen);
         _routine = null;

@@ -35,7 +35,6 @@ public class LevelManager : MonoBehaviour
         {
             CompleteLevel();
         }
-        EventManager.TriggerEvent(EventType.EnemyCountChanged, _currentEnemiesKilled, targetEnemiesToKill);
     }
     private void CompleteLevel()
     {
