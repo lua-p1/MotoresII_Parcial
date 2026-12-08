@@ -1,5 +1,8 @@
 using System;
 using System.Collections.Generic;
+//Lista de observers reutilizable: la usan EnemyModel y TutorialStep para no repetir Subscribe/Unsubscribe/Notify.
+//No deja suscribir dos veces al mismo. NotifyObservers recorre de atras para adelante por si alguno se desuscribe
+//mientras recibe el aviso (pasa con TutorialManager al terminar cada paso).
 public class ObserverList<T> where T : Enum
 {
     private List<IObserver<T>> _observers = new();

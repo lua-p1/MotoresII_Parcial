@@ -1,5 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
+//Pantalla base de los niveles: la crea GameplayScreenRoot con Root. No es MonoBehaviour porque no tiene nada que mostrar.
+//Cuando se abre algo encima (Deactivate) pausa todo lo IPauseable dentro de Root (enemigos, spawners, balas, sonido)
+//y cuando se cierra (Activate) lo reanuda
 public class ScreenGameplay : IScreen
 {
     private Transform _root;

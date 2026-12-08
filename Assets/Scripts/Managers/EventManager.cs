@@ -1,5 +1,8 @@
 using System;
 using System.Collections.Generic;
+//Sistema de eventos global (estatico): los scripts se comunican sin conocerse entre si.
+//Uno se suscribe con SubscribeToEvent, otro dispara con TriggerEvent, y cada uno se desuscribe en su OnDisable.
+//EventType son los eventos del juego (al costado, los parametros que manda). Los swipes del Player van aparte como Action.
 public enum EventType
 {
     GameStart,

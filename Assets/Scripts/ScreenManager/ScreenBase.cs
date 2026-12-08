@@ -1,4 +1,7 @@
 using UnityEngine;
+//Base de todas las pantallas que son prefab (menu, popups y carteles del tutorial). Trae lo comun:
+//BTN_Back (cierra con Pop), BTN_Screen (abre otra con Push) y Activate/Deactivate/Release (prender, apagar y destruir).
+//HidesPreviousScreen: si es true, al abrirse oculta la pantalla de abajo; si es false, se sigue viendo detras.
 public class ScreenBase : MonoBehaviour, IScreen
 {
     public virtual bool HidesPreviousScreen => false;

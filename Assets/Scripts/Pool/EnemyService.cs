@@ -1,3 +1,6 @@
+//Base de los servicios de enemigos: une el Pool con el Factory. A cada enemigo que crea le pasa el callback
+//para volver solo al pool. ActiveCount cuenta los vivos (los spawners lo usan para respetar maxAliveEnemies).
+//Los hijos (PatrolEnemyService, GhostEnemyService y ShooterEnemyService) agregan su Spawn con sus propios parametros.
 public abstract class EnemyService<T> where T : EnemyBase
 {
     private Pool<T> _pool;
