@@ -2,12 +2,13 @@ using System.Collections;
 using UnityEngine;
 // Abre la pantalla final que corresponde cuando termina el nivel.
 // GameOver lo dispara PlayerHealth.Die() y LevelComplete lo dispara LevelManager.CompleteLevel().
+// El GameOver espera gameOverDelay segundos antes de abrirse, para que se vea la animacion de muerte del player.
 public class EndScreenTrigger : MonoBehaviour
 {
     [Header("Delays")]
+    [Tooltip("Segundos que espera antes de mostrar el Game Over (para que se vea la animacion de muerte)")]
     [SerializeField] private float gameOverDelay = 1.5f;
     private Coroutine _gameOverCoroutine;
-
     private void OnEnable()
     {
         EventManager.SubscribeToEvent(EventType.GameOver, ShowGameOver);

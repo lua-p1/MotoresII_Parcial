@@ -28,8 +28,6 @@ public class VerticalSwipeStep : TutorialStep
         _routine = null;
         Complete();
     }
-    //Solo si se esta jugando, no hay pausa ni otro cartel abierto y el player esta parado en una plataforma
-    //Para bajar, ademas, la plataforma se tiene que poder atravesar
     //Solo si el juego esta libre (IsGameFree) y el player esta parado en una plataforma.
     //Para bajar, ademas, la plataforma se tiene que poder atravesar
     private bool CanShowHint()

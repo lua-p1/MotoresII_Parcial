@@ -5,7 +5,6 @@ using UnityEngine;
 //El cartel se cierra solo al apoyar el dedo (ScreenSwipeHint) y el player vuelve a moverse.
 public class TakeDamageStep : TutorialStep
 {
-
     [SerializeField] private TutorialEnemySpawner spawner;
     [SerializeField] private string hintScreen = ScreenNames.TutorialHeartsHint;
     [SerializeField] private float spawnDelay = 1f;

@@ -10,7 +10,7 @@ public class GameManager : MonoBehaviour
     public static bool IsPlaying => Instance == null || Instance.CurrentState == GameState.Playing;
     // El nivel ya termino (se gano o se perdio)
     public static bool IsFinished => Instance != null && (Instance.CurrentState == GameState.GameOver || Instance.CurrentState == GameState.Victory);
-    void Awake()
+    private void Awake()
     {
         if (Instance == null)
         {
@@ -26,10 +26,10 @@ public class GameManager : MonoBehaviour
         EventManager.SubscribeToEvent(EventType.GameOver, GameOver);
         EventManager.SubscribeToEvent(EventType.LevelComplete, Victory);
     }
-    void Start()
+    private void Start()
     {
         CurrentState = GameState.WaitingToStart;
-        //En los niveles normales arranca de una; en el Tutorial espera el primer swipe (StartHintStep)
+        //En los niveles normales arranca solo; en el Tutorial espera el primer swipe (lo arranca PlayerInput)
         if (autoStart)
             StartGame();
     }
