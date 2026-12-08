@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: f4470a5e5dd3b2f41a682dba7a61c962
+guid: 43448d14e8dfc66478280b8fc6f59615
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6547626800361800897
-    second: f5cd8556-bb05-45bc-b575-3c40735a5f22_0
+      213: 4130640169021434097
+    second: 5_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -72,10 +72,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 256
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: f5cd8556-bb05-45bc-b575-3c40735a5f22_0
+      name: 5_0
       rect:
         serializedVersion: 2
-        x: 47
+        x: 44
         y: 0
-        width: 104
-        height: 171
+        width: 110
+        height: 175
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f3b7b9aad182225a0800000000000000
-      internalID: -6547626800361800897
+      spriteID: 1f86b71495bf25930800000000000000
+      internalID: 4130640169021434097
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      f5cd8556-bb05-45bc-b575-3c40735a5f22_0: -6547626800361800897
+      5_0: 4130640169021434097
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
