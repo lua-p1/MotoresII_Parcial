@@ -1,5 +1,8 @@
 using System;
 using System.Collections.Generic;
+//Object Pool generico: en vez de Instantiate/Destroy todo el tiempo, reutiliza objetos apagados.
+//Al crearse fabrica initSize objetos y los apaga. GetObject saca uno (o crea otro si no quedan) y lo prende;
+//ReturnObject lo apaga y lo guarda para la proxima. Como crear, prender y apagar se lo pasan por parametro.
 public class Pool<T>
 {
     private Func<T> _factoryMethod;
