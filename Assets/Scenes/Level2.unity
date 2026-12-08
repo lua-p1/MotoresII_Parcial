@@ -386,11 +386,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sounds:
   - id: 0
-    clip: {fileID: 8300000, guid: 6d4d9320c8a48ff4b8e2c8cb5640080d, type: 3}
+    clip: {fileID: 8300000, guid: 21c11cf0c00d5704c9de1cfe708e92a2, type: 3}
   - id: 1
     clip: {fileID: 8300000, guid: cf86e61bc95d5fc419dc66a0d5188656, type: 3}
   - id: 2
-    clip: {fileID: 8300000, guid: 6999ceeb6bba13f488291b50ace69356, type: 3}
+    clip: {fileID: 8300000, guid: 01af5b7f775216a43bc33bc21e01895e, type: 3}
   - id: 3
     clip: {fileID: 8300000, guid: f4cc405683074a046a112487e1566dba, type: 3}
   - id: 4
@@ -28070,6 +28070,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d25019adce1a20e47a2595507d25cbb7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gameOverDelay: 1.5
 --- !u!1 &1930608759
 GameObject:
   m_ObjectHideFlags: 0
