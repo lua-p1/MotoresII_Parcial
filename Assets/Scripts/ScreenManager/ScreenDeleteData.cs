@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 // Confirmacion para borrar los datos guardados. Se abre desde Opciones.
 // Cancelar usa BTN_Back (vuelve a Opciones).
 public class ScreenDeleteData : ScreenBase
@@ -12,6 +11,6 @@ public class ScreenDeleteData : ScreenBase
         PlayerPrefs.DeleteAll();                                   // monedas, energia, corazon pendiente
         VolumeSettings.Save(volume);
         PlayerPrefs.Save();
-        SceneManager.LoadScene(menuSceneName);                     // los managers vuelven a cargar desde cero
+        SceneLoader.Instance.LoadScene(menuSceneName);                     // los managers vuelven a cargar desde cero
     }
 }
