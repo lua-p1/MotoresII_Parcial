@@ -482,15 +482,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sounds:
   - id: 0
-    clip: {fileID: 8300000, guid: 6d4d9320c8a48ff4b8e2c8cb5640080d, type: 3}
+    clip: {fileID: 8300000, guid: 21c11cf0c00d5704c9de1cfe708e92a2, type: 3}
   - id: 1
-    clip: {fileID: 8300000, guid: 2ecc9d8b614ce414b97205e44e66c763, type: 3}
+    clip: {fileID: 8300000, guid: cf86e61bc95d5fc419dc66a0d5188656, type: 3}
   - id: 2
     clip: {fileID: 8300000, guid: 68cf68aff344d4840afc1e47a8a5ccb5, type: 3}
   - id: 3
-    clip: {fileID: 8300000, guid: 65aaf526bef453643bc13bf79589966b, type: 3}
+    clip: {fileID: 8300000, guid: f4cc405683074a046a112487e1566dba, type: 3}
   - id: 4
-    clip: {fileID: 8300000, guid: cca26d660e5d086459fa885f36823adc, type: 3}
+    clip: {fileID: 8300000, guid: 79ec86906c749124e98198688b1fc62e, type: 3}
   - id: 5
     clip: {fileID: 8300000, guid: 6d4d9320c8a48ff4b8e2c8cb5640080d, type: 3}
   volume: 1
@@ -27027,6 +27027,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f7f37e81da840049bc7098318642167, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  autoStart: 0
 --- !u!4 &1464703375
 Transform:
   m_ObjectHideFlags: 0
@@ -28385,6 +28386,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d25019adce1a20e47a2595507d25cbb7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gameOverDelay: 1.5
 --- !u!1 &1930608759
 GameObject:
   m_ObjectHideFlags: 0
