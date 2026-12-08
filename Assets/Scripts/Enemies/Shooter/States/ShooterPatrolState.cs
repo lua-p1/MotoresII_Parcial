@@ -16,7 +16,7 @@ public class ShooterPatrolState : IState
     {
         _controller.Patrol();
         if (_controller.IsPlayerInRange())
-            _controller.ChangeState(FSM.StateID.Aim);
+            _controller.ChangeState(ShooterState.Aim);
     }
     //No necesita hacer nada al salir
     public void OnExit() { }

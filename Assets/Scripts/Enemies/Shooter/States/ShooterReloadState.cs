@@ -22,7 +22,7 @@ public class ShooterReloadState : IState
         _controller.FacePlayer();
         _timer -= Time.deltaTime;
         if (_timer > 0f) return;
-        _controller.ChangeState(FSM.StateID.Patrol);
+        _controller.ChangeState(ShooterState.Patrol);
     }
     //No necesita hacer nada al salir
     public void OnExit() { }
