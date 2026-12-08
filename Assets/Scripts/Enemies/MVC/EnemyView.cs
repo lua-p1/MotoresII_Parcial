@@ -5,6 +5,7 @@ using UnityEngine;
 public class EnemyView : IObserver<EnemyEvent>
 {
     private Transform _transform;
+    //protected: lo usan tambien los hijos (ej: ShooterView para sus triggers de Aim y Shoot)
     protected Animator _animator;
     private Dictionary<EnemyEvent, Action> _actions;
     private ParticleSystem _dieParticles;
