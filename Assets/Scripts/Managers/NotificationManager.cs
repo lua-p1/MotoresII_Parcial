@@ -50,19 +50,21 @@ public class NotificationManager : MonoBehaviour
     {
         //si la energia no esta llena la notificacion espera hasta que el jugador tenga la energia completa (3/3) para mostrarse. con GetFullStaminaTime();
         if (!StaminaManager.Instance.IsFull())
-            Send("Energy full!", "Your energy is full. Come back and play!", StaminaManager.Instance.GetFullStaminaTime());
+            Send("Energy full!", "Your energy is full. Come back and play!", StaminaManager.Instance.GetFullStaminaTime(), "icon_small", "icon_large");
         //Recordatorio: si no vuelve en reminderHours horas
-        Send("We miss you!", "The enemies are waiting. Come back and play!", DateTime.Now.AddHours(reminderHours));
+        Send("We miss you!", "The enemies are waiting. Come back and play!", DateTime.Now.AddHours(reminderHours), "icon_small", "icon_large");
     }
-    //metodo para crear una notificacion de android. Recibe el titulo, el texto y la hora en que se debe enviar la notificacion.
-    //luego la envio por el canal de notificaciones que cree antes.
-    private void Send(string title, string text, DateTime fireTime)
+    //metodo para crear una notificacion de android. Recibe el titulo, el texto, la hora en que se debe enviar y los iconos (chico y grande).
+    //Los iconos son los Identifier cargados en Project Settings > Mobile Notifications. Luego la envio por el canal de notificaciones que cree antes..
+    private void Send(string title, string text, DateTime fireTime, string smallIcon, string LargeIcon)
     {
         AndroidNotification notification = new AndroidNotification()
         {
             Title = title,
             Text = text,
             FireTime = fireTime,
+            SmallIcon = smallIcon,
+            LargeIcon = LargeIcon,
         };
         AndroidNotificationCenter.SendNotification(notification, ChannelId);
     }
