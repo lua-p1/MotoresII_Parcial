@@ -40,7 +40,6 @@ public class RemoteConfigManager : MonoBehaviour
     }
     private void OnFetchCompleted(ConfigResponse configResponse)
     {
-        Debug.Log("Remote Config Fetch Completed");
         Debug.Log(RemoteConfigService.Instance.appConfig.config);
     }
     private void OnDestroy()
