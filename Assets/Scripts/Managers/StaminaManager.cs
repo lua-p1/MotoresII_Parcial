@@ -118,12 +118,20 @@ public class StaminaManager : MonoBehaviour
     public DateTime GetFullStaminaTime()
     {
         if (IsFull()) return DateTime.Now;
+        //Caso 0 : si tengo 0 de energia y me faltan 3
+        //SecondsToRecover = 300segundos = 5minutos
+        //missing = 3
+        //_nextStaminaTime supongamos que a las 18:05 es la proxima recarga
+        //entonces la energia completa estara a las 18:15, que es 5 minutos * (3-1) = 10minutos despues de la proxima recarga
+        //_nextStaminaTime.AddSeconds(RemoteConfigManager.SecondsToRecover * (missing - 1));
+
         //Caso 1 : si tengo 1 de energia y me faltan 2
         //SecondsToRecover = 300segundos = 5minutos
         //missing = 2
         //_nextStaminaTime supongamos que a las 18:05 es la proxima recarga
         //entonces la energia completa estara a las 18:10, que es 5 minutos * (2-1) = 5minutos despues de la proxima recarga
         //_nextStaminaTime.AddSeconds(RemoteConfigManager.SecondsToRecover * (missing - 1));
+
         //Caso 2 : si tengo 2 de energia y me faltan 1
         //SecondsToRecover = 300segundos = 5minutos
         //missing = 1
