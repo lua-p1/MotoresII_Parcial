@@ -52,11 +52,12 @@ public class NotificationManager : MonoBehaviour
         if (!StaminaManager.Instance.IsFull())
             Send("Energy full!", "Your energy is full. Come back and play!", StaminaManager.Instance.GetFullStaminaTime(), "icon_small", "icon_large");
         //Recordatorio: si no vuelve en reminderHours horas
-        Send("We miss you!", "The enemies are waiting. Come back and play!", DateTime.Now.AddHours(reminderHours), "icon_small", "icon_large");
+        Send("We miss you!", "The enemies are waiting. Come back and play!", DateTime.Now.AddHours(reminderHours), "icon_small", "icon_large", TimeSpan.FromMinutes(1));
     }
     //metodo para crear una notificacion de android. Recibe el titulo, el texto, la hora en que se debe enviar y los iconos (chico y grande).
     //Los iconos son los Identifier cargados en Project Settings > Mobile Notifications. Luego la envio por el canal de notificaciones que cree antes..
-    private void Send(string title, string text, DateTime fireTime, string smallIcon, string LargeIcon)
+    //repeatInterval: si se quiere que la notificacion se repita, se le pasa un TimeSpan con el intervalo de repeticion. Si no, se deja null. -> "?" me deja poner el valor null
+    private void Send(string title, string text, DateTime fireTime, string smallIcon, string LargeIcon,TimeSpan? repeatInterval = null)
     {
         AndroidNotification notification = new AndroidNotification()
         {
@@ -65,6 +66,7 @@ public class NotificationManager : MonoBehaviour
             FireTime = fireTime,
             SmallIcon = smallIcon,
             LargeIcon = LargeIcon,
+            RepeatInterval = repeatInterval
         };
         AndroidNotificationCenter.SendNotification(notification, ChannelId);
     }
