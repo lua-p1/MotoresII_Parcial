@@ -105,8 +105,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isVulnerableToWeapon: 1
   damageToPlayer: 1
-  deathAnimationDuration: 0.2
-  _dieParticles: {fileID: 8885454104599644172}
+  deathAnimationDuration: 0.4
   speed: 2
   detectionRange: 7
   aimDuration: 0.6
@@ -235,10 +234,5 @@ PrefabInstance:
 --- !u!4 &1694589610513452443 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2231100945819699037, guid: 1f0ce7a2349e0c24ea85f97efeea2185, type: 3}
-  m_PrefabInstance: {fileID: 680626529627523782}
-  m_PrefabAsset: {fileID: 0}
---- !u!198 &8885454104599644172 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 8231853713960272586, guid: 1f0ce7a2349e0c24ea85f97efeea2185, type: 3}
   m_PrefabInstance: {fileID: 680626529627523782}
   m_PrefabAsset: {fileID: 0}
