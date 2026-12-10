@@ -12,7 +12,7 @@ public class RemoteConfigManager : MonoBehaviour
     public struct UserAttributes { }
     public struct AppAttributes { }
     public static int CoinsPerWin => RemoteConfigService.Instance.appConfig.GetInt("coinsPerWin", 100);
-    public static float SecondsToRecover => RemoteConfigService.Instance.appConfig.GetFloat("secondsToRecover", 300f);
+    public static float SecondsToRecover => RemoteConfigService.Instance.appConfig.GetFloat("secondsToRecover", 60f);
     public static int AdCompletedReward => RemoteConfigService.Instance.appConfig.GetInt("adCompletedReward", 3);
     public static int AdSkippedReward => RemoteConfigService.Instance.appConfig.GetInt("adSkippedReward", 1);
     public static bool RefundStaminaOnWin => RemoteConfigService.Instance.appConfig.GetBool("refundStaminaOnWin", false);
