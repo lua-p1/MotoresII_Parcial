@@ -27888,6 +27888,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 5
   invincibilityDuration: 1.5
+  knifeObject: {fileID: 2138945285}
 --- !u!114 &1867704792
 MonoBehaviour:
   m_ObjectHideFlags: 0

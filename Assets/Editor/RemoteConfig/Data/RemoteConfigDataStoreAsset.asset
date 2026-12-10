@@ -12,32 +12,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 469c24fdb3bd6431b92cc1465bd9166b, type: 3}
   m_Name: RemoteConfigDataStoreAsset
   m_EditorClassIdentifier: 
-  _rsKeyList: "[\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"5423c50b-f9ce-40e8-b3d2-1cd0943ece00\"\r\n   
+  _rsKeyList: "[\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"d918da4b-aa29-4929-bac3-a7bf1e3fddca\"\r\n   
     },\r\n    \"rs\": {\r\n      \"key\": \"coinsPerWin\",\r\n      \"type\": \"int\",\r\n     
     \"value\": 100\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
-    \"65950f5c-8846-4bc9-8fac-7adf9765e7d9\"\r\n    },\r\n    \"rs\": {\r\n     
+    \"4eb89f85-8296-430b-92e5-6fa03bd4eb5e\"\r\n    },\r\n    \"rs\": {\r\n     
     \"key\": \"secondsToRecover\",\r\n      \"type\": \"float\",\r\n      \"value\":
-    60.0\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"b33bc60e-2edc-4065-ae37-13b0fe7da443\"\r\n   
+    30.0\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"2f6c3bce-5cef-4cbe-b4d6-f0481602dcf9\"\r\n   
     },\r\n    \"rs\": {\r\n      \"key\": \"adCompletedReward\",\r\n      \"type\":
     \"int\",\r\n      \"value\": 3\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n     
-    \"entityId\": \"3afebc5e-920a-4b24-a216-eb77d6333be7\"\r\n    },\r\n    \"rs\":
+    \"entityId\": \"1c2c2b2c-3c42-4b18-84cb-3b8052427718\"\r\n    },\r\n    \"rs\":
     {\r\n      \"key\": \"adSkippedReward\",\r\n      \"type\": \"int\",\r\n     
     \"value\": 1\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
-    \"7b059874-2ff4-4684-9ac8-3898fd06c591\"\r\n    },\r\n    \"rs\": {\r\n     
+    \"0b8c8558-5c22-4fe9-ba9f-aca20e659344\"\r\n    },\r\n    \"rs\": {\r\n     
     \"key\": \"refundStaminaOnWin\",\r\n      \"type\": \"bool\",\r\n      \"value\":
     true\r\n    }\r\n  }\r\n]"
-  _rsLastCachedKeyList: "[\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"5423c50b-f9ce-40e8-b3d2-1cd0943ece00\"\r\n   
+  _rsLastCachedKeyList: "[\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"d918da4b-aa29-4929-bac3-a7bf1e3fddca\"\r\n   
     },\r\n    \"rs\": {\r\n      \"key\": \"coinsPerWin\",\r\n      \"type\": \"int\",\r\n     
     \"value\": 100\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
-    \"65950f5c-8846-4bc9-8fac-7adf9765e7d9\"\r\n    },\r\n    \"rs\": {\r\n     
+    \"4eb89f85-8296-430b-92e5-6fa03bd4eb5e\"\r\n    },\r\n    \"rs\": {\r\n     
     \"key\": \"secondsToRecover\",\r\n      \"type\": \"float\",\r\n      \"value\":
-    60.0\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"b33bc60e-2edc-4065-ae37-13b0fe7da443\"\r\n   
+    30.0\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"2f6c3bce-5cef-4cbe-b4d6-f0481602dcf9\"\r\n   
     },\r\n    \"rs\": {\r\n      \"key\": \"adCompletedReward\",\r\n      \"type\":
     \"int\",\r\n      \"value\": 3\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n     
-    \"entityId\": \"3afebc5e-920a-4b24-a216-eb77d6333be7\"\r\n    },\r\n    \"rs\":
+    \"entityId\": \"1c2c2b2c-3c42-4b18-84cb-3b8052427718\"\r\n    },\r\n    \"rs\":
     {\r\n      \"key\": \"adSkippedReward\",\r\n      \"type\": \"int\",\r\n     
     \"value\": 1\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
-    \"7b059874-2ff4-4684-9ac8-3898fd06c591\"\r\n    },\r\n    \"rs\": {\r\n     
+    \"0b8c8558-5c22-4fe9-ba9f-aca20e659344\"\r\n    },\r\n    \"rs\": {\r\n     
     \"key\": \"refundStaminaOnWin\",\r\n      \"type\": \"bool\",\r\n      \"value\":
     true\r\n    }\r\n  }\r\n]"
   _environments: "[\r\n  {\r\n    \"projectId\": \"f33f9abe-5e69-44a8-add2-99dab36ad97e\",\r\n   
