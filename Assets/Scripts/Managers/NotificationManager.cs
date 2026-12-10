@@ -8,6 +8,8 @@ public class NotificationManager : MonoBehaviour
     //0.01 horas x 60 = 0.6 minutos.
     //0.6 minutos x 60 = 36 segundos.
     [SerializeField] private float reminderHours = 0.01f;
+    //Precio del item mas barato de la tienda (Extra Heart). Si cambia su precio en el ScriptableObject, actualizarlo aca.
+    private const int MinCoinsToShop = 150;
     private void Start()
     {
         //primero registro el canal.
@@ -53,6 +55,9 @@ public class NotificationManager : MonoBehaviour
             Send("Energy full!", "Your energy is full. Come back and play!", StaminaManager.Instance.GetFullStaminaTime(), "icon_small", "icon_large");
         //Recordatorio: si no vuelve en reminderHours horas
         Send("We miss you!", "The enemies are waiting. Come back and play!", DateTime.Now.AddHours(reminderHours), "icon_small", "icon_large", TimeSpan.FromMinutes(1));
+        //Tienda: si le alcanzan las monedas para comprar algo, le aviso a la mitad del tiempo del recordatorio
+        if (CurrencyManager.Instance.Coins >= MinCoinsToShop)
+            Send("Shopping time!", $"You have {CurrencyManager.Instance.Coins} coins. Visit the shop and power up!", DateTime.Now.AddHours(reminderHours / 2), "icon_small", "icon_large", TimeSpan.FromMinutes(1));
     }
     //metodo para crear una notificacion de android. Recibe el titulo, el texto, la hora en que se debe enviar y los iconos (chico y grande).
     //Los iconos son los Identifier cargados en Project Settings > Mobile Notifications. Luego la envio por el canal de notificaciones que cree antes..
