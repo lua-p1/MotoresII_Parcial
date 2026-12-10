@@ -57,7 +57,8 @@ public class CurrencyManager : MonoBehaviour
     {
         _coins = PlayerPrefs.GetInt(SaveKeys.Coins, 0);
     }
-    private void NotifyUI()
+    //Publico: tambien lo llama CurrencyUI al prenderse, para mostrar el valor actual si estuvo oculto
+    public void NotifyUI()
     {
         EventManager.TriggerEvent(EventType.CoinsChanged, _coins);
     }

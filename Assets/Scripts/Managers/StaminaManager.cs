@@ -83,7 +83,8 @@ public class StaminaManager : MonoBehaviour
         if (!string.IsNullOrEmpty(dateTimeString))
             _nextStaminaTime = DateTime.Parse(dateTimeString);
     }
-    private void NotifyUI()
+    //Publico: tambien lo llama StaminaUI al prenderse, para mostrar el valor actual si estuvo oculto
+    public void NotifyUI()
     {
         TimeSpan timer = _nextStaminaTime - DateTime.Now;
         EventManager.TriggerEvent(EventType.StaminaChanged, _currentStamina, _maxStamina, timer);
