@@ -53,6 +53,7 @@ public class SoundManager : MonoBehaviour , IPauseable
     {
         // Aplica el volumen guardado apenas arranca el nivel
         if (musicGroup != null)
+            //musicGroup.audioMixer -> Una propiedad de Unity que tiene todo grupo y devuelve el mixer al que pertenece musicGroup.audioMixer == MainMixer
             VolumeSettings.Apply(musicGroup.audioMixer, VolumeSettings.Load());
         if (musicClip != null) _musicSource.Play();
     }
@@ -88,7 +89,7 @@ public class SoundManager : MonoBehaviour , IPauseable
         _musicSource.Stop();
         Play(SoundId.Victory);
     }
-    public void Play(SoundId id)
+    private void Play(SoundId id)
     {
         if (!_clips.TryGetValue(id, out AudioClip clip) || clip == null) return;
         _sfxSource.PlayOneShot(clip, volume);
