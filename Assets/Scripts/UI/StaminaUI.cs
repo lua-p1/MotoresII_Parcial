@@ -10,6 +10,9 @@ public class StaminaUI : MonoBehaviour
     private void OnEnable()
     {
         EventManager.SubscribeToEvent(EventType.StaminaChanged, UpdateUI);
+        //Si estuve oculto (ej. se abrio la tienda) me perdi los avisos: al prenderme pido el valor actual
+        if (StaminaManager.Instance != null)
+            StaminaManager.Instance.NotifyUI();
     }
     private void OnDisable()
     {

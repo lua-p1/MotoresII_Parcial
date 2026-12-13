@@ -31,7 +31,6 @@ public class AdsManager : MonoBehaviour, IUnityAdsInitializationListener, IUnity
     #region//Initialization
     public void OnInitializationComplete()
     {
-        Debug.Log("Unity Ads initialization complete.");
         Advertisement.Load(_placementId, this);
     }
     public void OnInitializationFailed(UnityAdsInitializationError error, string message)
@@ -42,7 +41,6 @@ public class AdsManager : MonoBehaviour, IUnityAdsInitializationListener, IUnity
     #region//Load
     public void OnUnityAdsAdLoaded(string placementId)
     {
-        Debug.Log($"Unity Ads Ad Loaded: {placementId}");
         _adLoaded = true;                                
     }
     public void OnUnityAdsFailedToLoad(string placementId, UnityAdsLoadError error, string message)

@@ -7,6 +7,9 @@ public class CurrencyUI : MonoBehaviour
     private void OnEnable()
     {
         EventManager.SubscribeToEvent(EventType.CoinsChanged, UpdateUI);
+        //Si estuve oculto (ej. se abrio la tienda) me perdi los avisos: al prenderme pido el valor actual
+        if (CurrencyManager.Instance != null)
+            CurrencyManager.Instance.NotifyUI();
     }
     private void OnDisable()
     {
