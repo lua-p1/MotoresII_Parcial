@@ -29,6 +29,7 @@ public class ShopManager : MonoBehaviour
         if (!CanBuy(item)) return false;
         CurrencyManager.Instance.SpendCoins(item.Price);
         item.Apply();
+        EventManager.TriggerEvent(EventType.PurchasedSuccesful);
         return true;
     }
 }

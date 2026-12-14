@@ -16,7 +16,11 @@ public enum EventType
     StaminaChanged, // UI: (int actual, int max, TimeSpan timer)
     CoinsChanged, // UI: (int monedas)
     PlayerLocked,   //Tutorial: el player se frena y deja de leer swipes
-    PlayerUnlocked  //Tutorial: el player vuelve a leer swipes
+    PlayerUnlocked,  //Tutorial: el player vuelve a leer swipes
+    ButtonClicked,
+    PlayerAttack,
+    PurchasedFailed,
+    PurchasedSuccesful
 }
 public static class EventManager
 {

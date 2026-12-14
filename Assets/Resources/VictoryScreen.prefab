@@ -387,9 +387,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 434a69a843b88314a96667f85903c4f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  menuSceneName: MainMenu
-  rewardText: {fileID: 8088856840766861424}
   nextLevelButton: {fileID: 9127197892368037360}
+  rewardText: {fileID: 8088856840766861424}
 --- !u!1 &5491558596847797007
 GameObject:
   m_ObjectHideFlags: 0
@@ -781,6 +780,7 @@ GameObject:
   - component: {fileID: 2241453577124828258}
   - component: {fileID: 7647032143024870248}
   - component: {fileID: 2364710408025296170}
+  - component: {fileID: 6314032123753462532}
   m_Layer: 5
   m_Name: RestartButton
   m_TagString: Untagged
@@ -902,6 +902,19 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &6314032123753462532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8059558910613679443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d931bedf7a04c8a4b8ce9d7ee9c954eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sound: 6
 --- !u!1 &8531688948483055473
 GameObject:
   m_ObjectHideFlags: 0
@@ -914,6 +927,7 @@ GameObject:
   - component: {fileID: 7496117545774599063}
   - component: {fileID: 266701565925945849}
   - component: {fileID: 1631429575943080638}
+  - component: {fileID: 8924197763507694629}
   m_Layer: 5
   m_Name: MainMenu
   m_TagString: Untagged
@@ -1035,6 +1049,19 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &8924197763507694629
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8531688948483055473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d931bedf7a04c8a4b8ce9d7ee9c954eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sound: 6
 --- !u!1 &8778496491280707358
 GameObject:
   m_ObjectHideFlags: 0
@@ -1183,6 +1210,7 @@ GameObject:
   - component: {fileID: 9031437525338189754}
   - component: {fileID: 6225313564632373858}
   - component: {fileID: 9127197892368037360}
+  - component: {fileID: 8969266692060208010}
   m_Layer: 5
   m_Name: NextLevelButton
   m_TagString: Untagged
@@ -1304,3 +1332,16 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &8969266692060208010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9156594841275687309}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d931bedf7a04c8a4b8ce9d7ee9c954eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sound: 6
