@@ -399,6 +399,10 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 21c11cf0c00d5704c9de1cfe708e92a2, type: 3}
   - id: 9
     clip: {fileID: 8300000, guid: d0cb89fbde304414dbcc814b787c8949, type: 3}
+  - id: 6
+    clip: {fileID: 8300000, guid: 7a7f4ba2385a5ca4f8186d346e71f86a, type: 3}
+  - id: 8
+    clip: {fileID: 8300000, guid: 2132a3b9e2b637740aa501a095390e70, type: 3}
   volume: 1
   musicClip: {fileID: 8300000, guid: ed53132788770664688ea0db5c4cf40e, type: 3}
   musicVolume: 0.4
@@ -26487,9 +26491,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d482dfc083f7c0d42ad6c6aec33de69d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _androidGameId: 800451715
-  _placementId: BP_Interstitial_Android
-  _testMode: 1
+  _appKey: 29d895335
+  _adUnitId: dhhgxq59ceddd3be
 --- !u!1 &1250819590
 GameObject:
   m_ObjectHideFlags: 0
