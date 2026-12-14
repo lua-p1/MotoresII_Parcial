@@ -49,7 +49,7 @@ public class AdsManager : MonoBehaviour
         LevelPlay.Init("editor");
 #elif UNITY_ANDROID
         //---- CELULAR ----
-    //Solo si es una compilacion de desarrollo, habilito el Test Suite.
+    //Esto corre solo si se cumplen las 2: es Android (no Editor) Y la build tiene tildado Development Build.
     #if DEVELOPMENT_BUILD
             //SetMetaData le pasa una opcion al SDK en formato clave -> valor.
             //Clave "is_test_suite" = el panel de pruebas; valor "enable" = activarlo.
@@ -57,8 +57,8 @@ public class AdsManager : MonoBehaviour
             //Tiene que ir ANTES de Init: aca lo HABILITO y en OnInitSuccess lo ABRO con LaunchTestSuite.
             LevelPlay.SetMetaData("is_test_suite", "enable");
     #endif //// Fin de DEVELOPMENT_BUILD
-        //En el celular siempre inicializo (sea build de prueba o normal).
-        //Inicializo LevelPlay en Android.
+        //En Android esto se ejecuta SIEMPRE (build de prueba o normal): esta afuera del #if DEVELOPMENT_BUILD.
+        //Lo unico que cambia entre las dos builds es si antes se habilito el panel de pruebas.
         LevelPlay.Init(_appKey);
 #endif //UNITY_EDITOR / UNITY_ANDROID
     }
