@@ -24,6 +24,13 @@ public abstract class EnemyBase : MonoBehaviour, IPauseable, IObserver<EnemyEven
     private bool _isWaitingForDeathAnimation;
     private float _deathTimer;
     protected bool CanAct => !_model.IsDead && GameManager.IsPlaying;
+    //Cuantos enemigos hay vivos en la escena, de todos los tipos y spawners juntos.
+    //FindObjectsByType solo encuentra los activos: los que estan guardados en el pool (apagados) no cuentan.
+    //Lo usan los spawners para respetar el tope de Remote Config (maxEnemiesOnScreen).
+    public static int CountAlive()
+    {
+        return FindObjectsByType<EnemyBase>(FindObjectsSortMode.None).Length;
+    }
     //En el Awake creo un model , un view, y un controller
     //El controller pide de parametro un model asi que le paso el que cree
     //Ademas como va a observar al model le hago un diccionario con acciones.

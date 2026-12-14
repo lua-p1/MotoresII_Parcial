@@ -14,6 +14,8 @@ public class SceneLoader : MonoBehaviour
     [Tooltip("Tiempo minimo que se ve la pantalla de carga (si la escena carga muy rapido no se llegaria a ver)")]
     [SerializeField] private float minLoadingTime = 1f;
     private bool _isLoading;
+    //Nombre de la escena en la que estoy (ej: "Level1"). Lo usa LevelManager para buscar su key en Remote Config.
+    public string CurrentSceneName => SceneManager.GetActiveScene().name;
     private void Awake()
     {
         //Si ya hay uno vivo (vino de la escena anterior), el que sobra es este: me destruyo yo
@@ -44,7 +46,7 @@ public class SceneLoader : MonoBehaviour
     //Para el boton Reintentar: vuelve a cargar la escena en la que estoy
     public void ReloadCurrentScene()
     {
-        LoadScene(SceneManager.GetActiveScene().name);
+        LoadScene(CurrentSceneName);
     }
     private IEnumerator LoadSceneRoutine(string sceneName)
     {

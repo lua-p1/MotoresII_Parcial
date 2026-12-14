@@ -77,7 +77,13 @@ public class GhostSpawner : MonoBehaviour , IPauseable
     }
     private void TrySpawnGhost()
     {
+        //Para spawnear tienen que cumplirse los 2 limites (si cualquiera esta lleno, no spawnea):
+        //1) El de este tipo: maxAliveEnemies del Inspector. Ej: no mas de 5 Patrols.
+        //2) El total de la pantalla, sumando todos los spawners: maxEnemiesOnScreen de Remote Config. Ej: no mas de 20.
+        //Ej con total 20: si ya hay 20 vivos entre todos, no spawnea aunque a este tipo todavia le quede lugar.
+        //Cuando muere uno se libera un lugar, y lo ocupa el primer spawner al que le toque su turno.
         if (_enemyService.ActiveCount >= maxAliveEnemies) return;
+        if (EnemyBase.CountAlive() >= RemoteConfigManager.MaxEnemiesOnScreen) return;
         //Sin pisos cargados no hay donde volar
         if (_floorHeights.Length == 0) return;
         //Los dos lugares posibles en X: afuera de la pantalla a la izquierda o a la derecha
