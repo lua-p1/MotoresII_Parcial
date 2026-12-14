@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Audio;
 //Sonidos del juego (esta en las 4 escenas). En el Inspector cada SoundId se relaciona con un AudioClip (lista sounds).
@@ -6,7 +7,7 @@ using UnityEngine.Audio;
 //La musica va en loop en otro AudioSource: baja el volumen en pausa (IPauseable) y se corta al ganar o perder.
 public enum SoundId
 {
-    GameStart, Jump, PlayerHurt, EnemyDeath, GameOver, Victory
+    GameStart, Jump, PlayerHurt, EnemyDeath, GameOver, Victory, ButtonClick, ButtonError, ButtonPurchased, ScytheSlash
 }
 [RequireComponent(typeof(AudioSource))]
 public class SoundManager : MonoBehaviour , IPauseable
@@ -65,6 +66,10 @@ public class SoundManager : MonoBehaviour , IPauseable
         EventManager.SubscribeToEvent(EventType.EnemyKilled, OnEnemyKilled);
         EventManager.SubscribeToEvent(EventType.GameOver, OnGameOver);
         EventManager.SubscribeToEvent(EventType.LevelComplete, OnVictory);
+        EventManager.SubscribeToEvent(EventType.ButtonClicked, OnButtonClicked);
+        EventManager.SubscribeToEvent(EventType.PlayerAttack, OnPlayerAttack);
+        EventManager.SubscribeToEvent(EventType.PurchasedFailed, OnItemPurchasedFailed);
+        EventManager.SubscribeToEvent(EventType.PurchasedSuccesful, OnItemPurchasedSuccesful);
     }
     private void OnDisable()
     {
@@ -74,11 +79,20 @@ public class SoundManager : MonoBehaviour , IPauseable
         EventManager.UnsubscribeToEvent(EventType.EnemyKilled, OnEnemyKilled);
         EventManager.UnsubscribeToEvent(EventType.GameOver, OnGameOver);
         EventManager.UnsubscribeToEvent(EventType.LevelComplete, OnVictory);
+        EventManager.UnsubscribeToEvent(EventType.ButtonClicked, OnButtonClicked);
+        EventManager.UnsubscribeToEvent(EventType.PlayerAttack, OnPlayerAttack);
+        EventManager.UnsubscribeToEvent(EventType.PurchasedFailed, OnItemPurchasedFailed);
+        EventManager.UnsubscribeToEvent(EventType.PurchasedSuccesful, OnItemPurchasedSuccesful);
     }
     private void OnGameStart(params object[] parameters) => Play(SoundId.GameStart);
     private void OnPlayerJumped(params object[] parameters) => Play(SoundId.Jump);
     private void OnPlayerDamaged(params object[] parameters) => Play(SoundId.PlayerHurt);
     private void OnEnemyKilled(params object[] parameters) => Play(SoundId.EnemyDeath);
+    private void OnButtonClicked(params object[] parameters) => Play((SoundId)parameters[0]);
+    private void OnPlayerAttack(params object[] parameters) => Play(SoundId.ScytheSlash);
+    private void OnItemPurchasedFailed(params object[] parameters) => Play(SoundId.ButtonError);
+    private void OnItemPurchasedSuccesful(params object[] parameters) => Play(SoundId.ButtonPurchased);
+
     private void OnGameOver(params object[] parameters)
     {
         _musicSource.Stop();

@@ -128,6 +128,7 @@ GameObject:
   - component: {fileID: 7252633446213572414}
   - component: {fileID: 7696504942332619708}
   - component: {fileID: 5444197165998282386}
+  - component: {fileID: 15441689791724621}
   m_Layer: 5
   m_Name: Options
   m_TagString: Untagged
@@ -269,6 +270,19 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &15441689791724621
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1523799248389668049}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d931bedf7a04c8a4b8ce9d7ee9c954eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sound: 6
 --- !u!1 &1601525224676847896
 GameObject:
   m_ObjectHideFlags: 0
@@ -681,6 +695,7 @@ GameObject:
   - component: {fileID: 5338284812164767052}
   - component: {fileID: 5169439187701892168}
   - component: {fileID: 517586525373538407}
+  - component: {fileID: 7561804802255811112}
   m_Layer: 5
   m_Name: Return
   m_TagString: Untagged
@@ -822,6 +837,19 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &7561804802255811112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4912344753677051445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d931bedf7a04c8a4b8ce9d7ee9c954eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sound: 6
 --- !u!1 &5118836819428412001
 GameObject:
   m_ObjectHideFlags: 0
@@ -971,6 +999,7 @@ GameObject:
   - component: {fileID: 3561947345214254129}
   - component: {fileID: 1450877082557050294}
   - component: {fileID: 4259210239791019987}
+  - component: {fileID: 2745353126105465650}
   m_Layer: 5
   m_Name: Menu
   m_TagString: Untagged
@@ -1112,6 +1141,19 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &2745353126105465650
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6722001852252662046}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d931bedf7a04c8a4b8ce9d7ee9c954eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sound: 6
 --- !u!1 &8228405439346587628
 GameObject:
   m_ObjectHideFlags: 0
