@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3454737658304522675}
   - component: {fileID: 564092852480508923}
   - component: {fileID: 3421441240988663287}
+  - component: {fileID: 1842016936815129152}
   m_Layer: 5
   m_Name: HeartPendingPanel
   m_TagString: Untagged
@@ -104,6 +105,20 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &1842016936815129152
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 151492192675223442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35128aad4cb53554e851c4ffcb2612f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  duration: 0.2
+  startScale: 0.5
 --- !u!1 &1180861688334437464
 GameObject:
   m_ObjectHideFlags: 0
@@ -474,6 +489,7 @@ GameObject:
   - component: {fileID: 2289628277706664149}
   - component: {fileID: 1792596263402873797}
   - component: {fileID: 9051941797176302076}
+  - component: {fileID: 8265524290364748313}
   m_Layer: 5
   m_Name: CenterPanel
   m_TagString: Untagged
@@ -553,6 +569,20 @@ MonoBehaviour:
   m_EffectColor: {r: 0, g: 0.29803923, b: 0.21960786, a: 0.5}
   m_EffectDistance: {x: 10, y: -10}
   m_UseGraphicAlpha: 1
+--- !u!114 &8265524290364748313
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4163707855847160615}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35128aad4cb53554e851c4ffcb2612f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  duration: 0.2
+  startScale: 0.5
 --- !u!1 &5669770920631812235
 GameObject:
   m_ObjectHideFlags: 0

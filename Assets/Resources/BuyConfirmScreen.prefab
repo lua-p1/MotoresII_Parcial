@@ -604,8 +604,9 @@ GameObject:
   - component: {fileID: 2730928204416926167}
   - component: {fileID: 4789283329016594743}
   - component: {fileID: 2740543957325710422}
+  - component: {fileID: 2602960373900876909}
   m_Layer: 5
-  m_Name: DeleteDataPanel
+  m_Name: PucharsePanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -754,6 +755,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sound: 6
+--- !u!114 &2602960373900876909
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2327861091744819641}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35128aad4cb53554e851c4ffcb2612f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  duration: 0.2
+  startScale: 0.5
 --- !u!1 &4339510452183919928
 GameObject:
   m_ObjectHideFlags: 0
@@ -977,6 +992,7 @@ GameObject:
   - component: {fileID: 6110728459820668789}
   - component: {fileID: 3983994241327142480}
   - component: {fileID: 4372143269586043260}
+  - component: {fileID: 657914045402485495}
   m_Layer: 5
   m_Name: CenterPanel
   m_TagString: Untagged
@@ -1056,6 +1072,20 @@ MonoBehaviour:
   m_EffectColor: {r: 0, g: 0.29803923, b: 0.21960786, a: 0.5}
   m_EffectDistance: {x: 10, y: -10}
   m_UseGraphicAlpha: 1
+--- !u!114 &657914045402485495
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5792908861338765950}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35128aad4cb53554e851c4ffcb2612f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  duration: 0.2
+  startScale: 0.5
 --- !u!1 &8789118471608674202
 GameObject:
   m_ObjectHideFlags: 0

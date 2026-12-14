@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5722786997964861446}
   - component: {fileID: 319071699423368102}
   - component: {fileID: 3647444964714245835}
+  - component: {fileID: 8504414275419756239}
   m_Layer: 5
   m_Name: GameOverPanel
   m_TagString: Untagged
@@ -78,6 +79,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8504414275419756239
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1735228926913563890}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35128aad4cb53554e851c4ffcb2612f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  duration: 0.2
+  startScale: 0.5
 --- !u!1 &2001627100047925095
 GameObject:
   m_ObjectHideFlags: 0
