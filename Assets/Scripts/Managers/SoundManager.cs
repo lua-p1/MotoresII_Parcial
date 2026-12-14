@@ -7,7 +7,7 @@ using UnityEngine.Audio;
 //La musica va en loop en otro AudioSource: baja el volumen en pausa (IPauseable) y se corta al ganar o perder.
 public enum SoundId
 {
-    GameStart, Jump, PlayerHurt, EnemyDeath, GameOver, Victory, ButtonClick, ButtonError, ButtonPurchased, ScytheSlash
+    GameStart, Jump, PlayerHurt, EnemyDeath, GameOver, Victory, ButtonClick, ButtonError, ButtonPurchased, ScytheSlash , EnemyShoot
 }
 [RequireComponent(typeof(AudioSource))]
 public class SoundManager : MonoBehaviour , IPauseable
@@ -70,6 +70,7 @@ public class SoundManager : MonoBehaviour , IPauseable
         EventManager.SubscribeToEvent(EventType.PlayerAttack, OnPlayerAttack);
         EventManager.SubscribeToEvent(EventType.PurchasedFailed, OnItemPurchasedFailed);
         EventManager.SubscribeToEvent(EventType.PurchasedSuccesful, OnItemPurchasedSuccesful);
+        EventManager.SubscribeToEvent(EventType.EnemyShoot, OnEnemyShoot);
     }
     private void OnDisable()
     {
@@ -83,6 +84,7 @@ public class SoundManager : MonoBehaviour , IPauseable
         EventManager.UnsubscribeToEvent(EventType.PlayerAttack, OnPlayerAttack);
         EventManager.UnsubscribeToEvent(EventType.PurchasedFailed, OnItemPurchasedFailed);
         EventManager.UnsubscribeToEvent(EventType.PurchasedSuccesful, OnItemPurchasedSuccesful);
+        EventManager.UnsubscribeToEvent(EventType.EnemyShoot, OnEnemyShoot);
     }
     private void OnGameStart(params object[] parameters) => Play(SoundId.GameStart);
     private void OnPlayerJumped(params object[] parameters) => Play(SoundId.Jump);
@@ -92,6 +94,7 @@ public class SoundManager : MonoBehaviour , IPauseable
     private void OnPlayerAttack(params object[] parameters) => Play(SoundId.ScytheSlash);
     private void OnItemPurchasedFailed(params object[] parameters) => Play(SoundId.ButtonError);
     private void OnItemPurchasedSuccesful(params object[] parameters) => Play(SoundId.ButtonPurchased);
+    private void OnEnemyShoot(params object[] parameters) => Play(SoundId.EnemyShoot);
 
     private void OnGameOver(params object[] parameters)
     {

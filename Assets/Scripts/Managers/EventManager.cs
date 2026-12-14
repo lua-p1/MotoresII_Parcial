@@ -20,7 +20,8 @@ public enum EventType
     ButtonClicked,
     PlayerAttack,
     PurchasedFailed,
-    PurchasedSuccesful
+    PurchasedSuccesful,
+    EnemyShoot //Sonido: el Tirador (wizard) disparo
 }
 public static class EventManager
 {

@@ -4,7 +4,7 @@ using UnityEngine;
 //View del Tirador. Hereda de EnemyView, asi ya tiene todo lo visual de cualquier enemigo
 //(flip, caminar, morir, pausa, reset) y le suma lo propio del Tirador:
 //- Aim: se frena y cambia de color para avisar que va a disparar.
-//- Shoot: vuelve a su color normal.
+//- Shoot: vuelve a su color normal y avisa el sonido del disparo (EnemyShoot).
 public class ShooterView : EnemyView
 {
     private SpriteRenderer _spriteRenderer;
@@ -36,6 +36,8 @@ public class ShooterView : EnemyView
         {
             SetColor(_originalColor);
             SetTrigger("OnShoot");
+            //Aviso al SoundManager para que suene el disparo
+            EventManager.TriggerEvent(EventType.EnemyShoot);
         });
     }
     //Si el evento es del Tirador lo resuelvo aca. Si no (Move, flip, muerte, pausa...),
