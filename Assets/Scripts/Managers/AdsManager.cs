@@ -18,13 +18,20 @@ public class AdsManager : MonoBehaviour
     public static AdsManager Instance { get; private set; }
     //_appKey: identifica la aplicacion.
     [SerializeField] private string _appKey = "29d895335";
-    //_adUnitId: identifica el anuncio a utilizar.
-    [SerializeField] private string _adUnitId = "dhhgxq59ceddd3be";
+    [Header("Rewarded Ad")]
+    //_rewardedAdUnitId: identifica el anuncio a utilizar.
+    [SerializeField] private string _rewardedAdUnitId = "dhhgxq59ceddd3be";
     //Esta variable almacena una instancia de LevelPlayRewardedAd. 
     //Es decir, representa el anuncio Rewarded.
     private LevelPlayRewardedAd _rewardedAd;
     private static bool _initialized; 
-    private bool _watchedFull;   
+    private bool _watchedFull;
+    [Header("Banner Ad")]
+    //_bannerAdUnitId: identifica el anuncio Banner (BannerAdd en el dashboard)
+    [SerializeField] private string _bannerAdUnitId = "t6kcrtg89io6wqri";
+    // BANNER: si _showBanner esta tildado (solo MainMenu), se crea despues de Init y se ve abajo. Sin recompensa.
+    [SerializeField] private bool _showBanner = false;
+    private LevelPlayBannerAd _bannerAd;
     private void Awake()
     {
         if (Instance == null)
@@ -39,6 +46,7 @@ public class AdsManager : MonoBehaviour
         if (_initialized)
         {
             InitializeRewardedAd();
+            InitializeBannerAd();
             return;
         }
         LevelPlay.OnInitSuccess += LevelPlay_OnInitSuccess;
@@ -74,6 +82,7 @@ public class AdsManager : MonoBehaviour
 #endif
         _initialized = true;
         InitializeRewardedAd();
+        InitializeBannerAd();
     }
     //Metodo por si falla la inicializacion de LevelPlay. Solo loguea el error.
     private void LevelPlay_OnInitFailed(LevelPlayInitError obj)
@@ -88,7 +97,7 @@ public class AdsManager : MonoBehaviour
 #if UNITY_EDITOR
         _rewardedAd = new LevelPlayRewardedAd("editor");
 #elif UNITY_ANDROID
-        _rewardedAd = new LevelPlayRewardedAd(_adUnitId);
+        _rewardedAd = new LevelPlayRewardedAd(_rewardedAdUnitId);
 #endif
         //Se cargo correctamente.
         _rewardedAd.OnAdLoaded += RewardedAd_OnAdLoaded;
@@ -147,6 +156,32 @@ public class AdsManager : MonoBehaviour
         //cargo otro anuncio para la proxima vez que se quiera mostrar
         _rewardedAd.LoadAd();
     }
+    #region Banner Callbacks
+    //Crea y carga el Banner, solo si esta escena lo pide (_showBanner tildado en el Inspector: solo MainMenu).
+    //LevelPlay lo pone abajo al centro (320x50) y lo muestra solo apenas carga: no hace falta llamar a ShowAd.
+    private void InitializeBannerAd()
+    {
+        if (!_showBanner) return;
+#if UNITY_EDITOR
+        _bannerAd = new LevelPlayBannerAd("editor");
+#elif UNITY_ANDROID
+        _bannerAd = new LevelPlayBannerAd(_bannerAdUnitId);
+#endif
+        _bannerAd.OnAdLoaded += BannerAd_OnAdLoaded;
+        _bannerAd.OnAdLoadFailed += BannerAd_OnAdLoadFailed;
+        _bannerAd.LoadAd();
+    }
+    //se cargo bien (y ya se esta mostrando)
+    private void BannerAd_OnAdLoaded(LevelPlayAdInfo info)
+    {
+        Debug.Log("Banner ad loaded successfully");
+    }
+    //la carga fallo por algo
+    private void BannerAd_OnAdLoadFailed(LevelPlayAdError error)
+    {
+        Debug.Log("Failed to load banner ad: " + error.ErrorMessage);
+    }
+    #endregion
     public bool ShowAd()
     {
         if (_rewardedAd == null || !_rewardedAd.IsAdReady()) return false;
@@ -163,5 +198,8 @@ public class AdsManager : MonoBehaviour
         LevelPlay.OnInitFailed -= LevelPlay_OnInitFailed;
         if (_rewardedAd != null)
             _rewardedAd.DestroyAd();
+        //Destruyo el banner: asi desaparece al salir del menu
+        if (_bannerAd != null)
+            _bannerAd.DestroyAd();
     }
 }

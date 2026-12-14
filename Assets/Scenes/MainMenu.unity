@@ -283,7 +283,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _appKey: 29d895335
-  _adUnitId: dhhgxq59ceddd3be
+  _rewardedAdUnitId: dhhgxq59ceddd3be
+  _bannerAdUnitId: t6kcrtg89io6wqri
+  _showBanner: 1
 --- !u!1 &264804305
 GameObject:
   m_ObjectHideFlags: 0
