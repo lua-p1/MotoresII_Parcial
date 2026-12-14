@@ -403,6 +403,8 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 7a7f4ba2385a5ca4f8186d346e71f86a, type: 3}
   - id: 8
     clip: {fileID: 8300000, guid: 2132a3b9e2b637740aa501a095390e70, type: 3}
+  - id: 10
+    clip: {fileID: 8300000, guid: d0cb89fbde304414dbcc814b787c8949, type: 3}
   volume: 1
   musicClip: {fileID: 8300000, guid: ed53132788770664688ea0db5c4cf40e, type: 3}
   musicVolume: 0.4
