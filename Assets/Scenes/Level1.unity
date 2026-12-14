@@ -399,7 +399,7 @@ MonoBehaviour:
   - id: 9
     clip: {fileID: 8300000, guid: d0cb89fbde304414dbcc814b787c8949, type: 3}
   volume: 1
-  musicClip: {fileID: 8300000, guid: 87fa65cc11b0d884787eaed1930fd410, type: 3}
+  musicClip: {fileID: 8300000, guid: 54b8a923dac765b488933b86b6885477, type: 3}
   musicVolume: 0.4
   pausedMusicMultiplier: 0.5
   musicGroup: {fileID: -6823570150250453620, guid: 4bed684e3d4c6344daa543fc59aa9cde, type: 2}
