@@ -109,14 +109,16 @@ public class AdsManager : MonoBehaviour
         Debug.Log("Rewarded ad closed");
         StartCoroutine(GiveRewardRoutine());
     }
-    //el jugador vio el anuncio entero, entonces anoto que lo vio entero para darle la recompensa completa
+    //Lo llama LevelPlay solo cuando el jugador vio el anuncio completo.
+    //Si lo cierra a la mitad, no se llama: _watchedFull queda en false y al cerrar le doy 1.
+    //(En el Editor se llama siempre, aunque lo cierres a la mitad: por eso ahi siempre da 3).
+    //Aca solo anoto que lo vio entero: el premio lo doy al cerrar (GiveRewardRoutine).
     private void _rewardedAd_OnAdRewarded(LevelPlayAdInfo arg1, LevelPlayReward arg2)
     {
         Debug.Log("Rewarded ad watched successfully");
-        _watchedFull = true;   //solo lo anoto: el premio lo doy al cerrar
+        _watchedFull = true;   //lo vio entero: al cerrar le doy 3
     }
     #endregion
-
     private IEnumerator GiveRewardRoutine()
     {
         //Espero por si OnAdRewarded llega despues de OnAdClosed (en el Editor llega despues)
