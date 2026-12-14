@@ -584,7 +584,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sounds:
   - id: 0
-    clip: {fileID: 8300000, guid: 21c11cf0c00d5704c9de1cfe708e92a2, type: 3}
+    clip: {fileID: 8300000, guid: d54771dc6f3ffbd49b6ae2fbe3e9b611, type: 3}
   - id: 1
     clip: {fileID: 8300000, guid: cf86e61bc95d5fc419dc66a0d5188656, type: 3}
   - id: 2
