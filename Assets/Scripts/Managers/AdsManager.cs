@@ -34,8 +34,8 @@ public class AdsManager : MonoBehaviour
     }
     private void Start()
     {
-        //si ya se inicializo no lo vuelvo a inciliazar direcamente 
-        //creo y cargo el anuncio Rewarded, sino que me suscribo a los eventos de inicializacion de LevelPlay
+        //Si LevelPlay ya se inicializo (en otra escena), no lo vuelvo a inicializar:
+        //creo y cargo el anuncio Rewarded directo. Si no, me suscribo a los eventos y llamo a Init.
         if (_initialized)
         {
             InitializeRewardedAd();
@@ -46,6 +46,13 @@ public class AdsManager : MonoBehaviour
 #if UNITY_EDITOR
         LevelPlay.Init("editor");
 #elif UNITY_ANDROID
+#if DEVELOPMENT_BUILD
+        //SetMetaData le pasa una opcion al SDK en formato clave -> valor.
+        //Clave "is_test_suite" = el panel de pruebas; valor "enable" = activarlo.
+        //En resumen habilito el modo de pruebas de los anuncios (is_test_suite = enable). 
+        //Tiene que ir ANTES de Init: aca lo HABILITO y en OnInitSuccess lo ABRO con LaunchTestSuite.
+        LevelPlay.SetMetaData("is_test_suite", "enable");
+#endif
         LevelPlay.Init(_appKey);
 #endif
     }
@@ -55,6 +62,10 @@ public class AdsManager : MonoBehaviour
     {
         //si inicializo correctamente, creo y cargo el anuncio Rewarded
         Debug.Log("LevelPlay initialized successfully");
+#if UNITY_ANDROID && DEVELOPMENT_BUILD
+        //Abro el panel de pruebas de LevelPlay para poder testear los anuncios.
+        LevelPlay.LaunchTestSuite();
+#endif
         _initialized = true;
         InitializeRewardedAd();
     }
@@ -63,7 +74,7 @@ public class AdsManager : MonoBehaviour
     {
         Debug.Log("Failed to initialize LevelPlay");
     }
-    #endregion
+#endregion
     //Este metodo es el encargado de crear y preparar el anuncio.
     private void InitializeRewardedAd()
     {
