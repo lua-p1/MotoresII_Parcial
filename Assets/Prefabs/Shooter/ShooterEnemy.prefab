@@ -110,7 +110,7 @@ MonoBehaviour:
   detectionRange: 7
   aimDuration: 0.6
   reloadDuration: 1.5
-  aimColor: {r: 1, g: 0, b: 0, a: 1}
+  aimColor: {r: 1, g: 0.6443301, b: 0, a: 1}
   projectilePrefab: {fileID: 5977543652747540857, guid: 05bab7c948e03974f8edb48cd9c75eaa, type: 3}
   projectileSpeed: 6
   projectileDamage: 1

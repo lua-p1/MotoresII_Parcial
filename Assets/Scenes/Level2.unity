@@ -404,10 +404,10 @@ MonoBehaviour:
   - id: 8
     clip: {fileID: 8300000, guid: 2132a3b9e2b637740aa501a095390e70, type: 3}
   - id: 10
-    clip: {fileID: 8300000, guid: d0cb89fbde304414dbcc814b787c8949, type: 3}
+    clip: {fileID: 8300000, guid: 2b13d797b0c49c4438b82ce85ee99735, type: 3}
   volume: 1
   musicClip: {fileID: 8300000, guid: ed53132788770664688ea0db5c4cf40e, type: 3}
-  musicVolume: 0.4
+  musicVolume: 0.3
   pausedMusicMultiplier: 0.5
   musicGroup: {fileID: -6823570150250453620, guid: 4bed684e3d4c6344daa543fc59aa9cde, type: 2}
   sfxGroup: {fileID: 8165270454524136541, guid: 4bed684e3d4c6344daa543fc59aa9cde, type: 2}
