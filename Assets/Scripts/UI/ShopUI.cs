@@ -32,6 +32,7 @@ public class ShopUI : MonoBehaviour
     {
         if (!ShopManager.Instance.CanBuy(item))
         {
+            EventManager.TriggerEvent(EventType.PurchasedFailed);
             // Si el item no se puede aplicar, su popup; si no, el problema son las monedas
             string errorScreen = item.CanApply() ? ScreenNames.NoCoins : item.CantApplyScreen;
             ScreenManager.Instance.Push(errorScreen);

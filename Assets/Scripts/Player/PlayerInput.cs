@@ -6,26 +6,26 @@ public class PlayerInput : MonoBehaviour
     private Vector2 _swipeStartPos;
     private bool _isSwiping = false;
     private bool _isLocked = false;
-    private void OnEnable()                                                                 
+    private void OnEnable()
     {
         EventManager.SubscribeToEvent(EventType.PlayerLocked, Lock);
         EventManager.SubscribeToEvent(EventType.PlayerUnlocked, Unlock);
     }
-    private void OnDisable()                                                                
+    private void OnDisable()
     {
         EventManager.UnsubscribeToEvent(EventType.PlayerLocked, Lock);
         EventManager.UnsubscribeToEvent(EventType.PlayerUnlocked, Unlock);
     }
     void Update()
     {
-        if (GameManager.IsFinished || _isLocked) return;                                    
+        if (GameManager.IsFinished || _isLocked) return;
         DetectSwipe();
     }
     private void Lock(params object[] parameters)
     {
         _isLocked = true;
         _isSwiping = false;
-    }                                                      
+    }
     private void Unlock(params object[] parameters)
     {
         _isLocked = false;
@@ -36,7 +36,7 @@ public class PlayerInput : MonoBehaviour
         bool mouseUp = false;
 #if UNITY_EDITOR
         mouseDown = Input.GetMouseButtonDown(0);
-        mouseUp = Input.GetMouseButtonUp(0);   
+        mouseUp = Input.GetMouseButtonUp(0);
 #endif
         if (mouseDown)
         {
@@ -71,4 +71,5 @@ public class PlayerInput : MonoBehaviour
             }
         }
     }
+
 }

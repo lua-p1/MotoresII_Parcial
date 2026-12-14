@@ -95,4 +95,8 @@ public class ScytheAnimation : MonoBehaviour, IPauseable
         if (_animator != null) _animator.speed = 1f;
         enabled = true;
     }
+    public void OnPlayerAttack()
+    {
+        EventManager.TriggerEvent(EventType.PlayerAttack);
+    }
 }

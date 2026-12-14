@@ -117,7 +117,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ae6e29ff941c79499895c1179eff639, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  menuSceneName: MainMenu
 --- !u!1 &1131671796343995299
 GameObject:
   m_ObjectHideFlags: 0
@@ -130,6 +129,7 @@ GameObject:
   - component: {fileID: 2533920437116242067}
   - component: {fileID: 4570326752471993177}
   - component: {fileID: 940210008956691239}
+  - component: {fileID: 8473285340033995662}
   - component: {fileID: 6441510465678482389}
   m_Layer: 5
   m_Name: ConfirmButton
@@ -252,6 +252,19 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &8473285340033995662
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1131671796343995299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d931bedf7a04c8a4b8ce9d7ee9c954eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sound: 6
 --- !u!114 &6441510465678482389
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -285,6 +298,7 @@ GameObject:
   - component: {fileID: 1951908649383297892}
   - component: {fileID: 3464681533796467057}
   - component: {fileID: 4496522970931688794}
+  - component: {fileID: 8212621435322781712}
   m_Layer: 5
   m_Name: CancelButton
   m_TagString: Untagged
@@ -426,6 +440,19 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &8212621435322781712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1277544676013127848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d931bedf7a04c8a4b8ce9d7ee9c954eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sound: 6
 --- !u!1 &2189494891366165620
 GameObject:
   m_ObjectHideFlags: 0
@@ -701,7 +728,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -30.999817, y: 0}
+  m_AnchoredPosition: {x: -30.999786, y: 0}
   m_SizeDelta: {x: 0, y: 4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4035672375785839432

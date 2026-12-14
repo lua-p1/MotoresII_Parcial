@@ -385,7 +385,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sounds:
   - id: 0
-    clip: {fileID: 8300000, guid: 21c11cf0c00d5704c9de1cfe708e92a2, type: 3}
+    clip: {fileID: 8300000, guid: d54771dc6f3ffbd49b6ae2fbe3e9b611, type: 3}
   - id: 1
     clip: {fileID: 8300000, guid: cf86e61bc95d5fc419dc66a0d5188656, type: 3}
   - id: 2
@@ -395,9 +395,11 @@ MonoBehaviour:
   - id: 4
     clip: {fileID: 8300000, guid: 79ec86906c749124e98198688b1fc62e, type: 3}
   - id: 5
-    clip: {fileID: 8300000, guid: 6d4d9320c8a48ff4b8e2c8cb5640080d, type: 3}
+    clip: {fileID: 8300000, guid: 21c11cf0c00d5704c9de1cfe708e92a2, type: 3}
+  - id: 9
+    clip: {fileID: 8300000, guid: d0cb89fbde304414dbcc814b787c8949, type: 3}
   volume: 1
-  musicClip: {fileID: 8300000, guid: 0f2d6d5638846c24f89c912b5b061cd8, type: 3}
+  musicClip: {fileID: 8300000, guid: 87fa65cc11b0d884787eaed1930fd410, type: 3}
   musicVolume: 0.4
   pausedMusicMultiplier: 0.5
   musicGroup: {fileID: -6823570150250453620, guid: 4bed684e3d4c6344daa543fc59aa9cde, type: 2}
