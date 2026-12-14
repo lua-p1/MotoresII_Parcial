@@ -1,5 +1,5 @@
 using UnityEngine;
-//Monedas del jugador (se guardan en PlayerPrefs). Al ganar un nivel suma CoinsPerWin (Remote Config).
+//Monedas del jugador (se guardan en PlayerPrefs). Las suma ScreenVictory al tocar Claim (CoinsPerWin de Remote Config).
 //ShopManager las gasta con SpendCoins. Avisa los cambios con el evento CoinsChanged (lo escuchan CurrencyUI y ShopUI).
 public class CurrencyManager : MonoBehaviour
 {
@@ -15,14 +15,6 @@ public class CurrencyManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
-    }
-    private void OnEnable()
-    {
-        EventManager.SubscribeToEvent(EventType.LevelComplete, OnLevelComplete);
-    }
-    private void OnDisable()
-    {
-        EventManager.UnsubscribeToEvent(EventType.LevelComplete, OnLevelComplete);
     }
     private void Start()
     {
@@ -43,10 +35,6 @@ public class CurrencyManager : MonoBehaviour
         Save();
         NotifyUI();
         return true;
-    }
-    private void OnLevelComplete(params object[] parameters)
-    {
-        AddCoins(RemoteConfigManager.CoinsPerWin);
     }
     private void Save()
     {
