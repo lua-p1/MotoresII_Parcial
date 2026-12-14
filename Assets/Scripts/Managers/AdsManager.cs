@@ -128,6 +128,7 @@ public class AdsManager : MonoBehaviour
     }
     //Lo llama LevelPlay solo cuando el jugador vio el anuncio completo.
     //Si lo cierra a la mitad, no se llama: _watchedFull queda en false y al cerrar le doy 1.
+    //Que se pueda cerrar a la mitad depende del anuncio: la red decide si la X sale antes o recien al final.
     //(En el Editor se llama siempre, aunque lo cierres a la mitad: por eso ahi siempre da 3).
     //Aca solo anoto que lo vio entero: el premio lo doy al cerrar (GiveRewardRoutine).
     private void _rewardedAd_OnAdRewarded(LevelPlayAdInfo arg1, LevelPlayReward arg2)
