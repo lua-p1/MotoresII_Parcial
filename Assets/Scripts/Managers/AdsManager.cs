@@ -20,7 +20,7 @@ public class AdsManager : MonoBehaviour
     [SerializeField] private string _appKey = "29d895335";
     //_adUnitId: identifica el anuncio a utilizar.
     [SerializeField] private string _adUnitId = "dhhgxq59ceddd3be";
-    //Esta variable almacena una instanciade LevelPlayRewardedAd. 
+    //Esta variable almacena una instancia de LevelPlayRewardedAd. 
     //Es decir, representa el anuncio Rewarded.
     private LevelPlayRewardedAd _rewardedAd;
     private static bool _initialized; 
@@ -92,7 +92,7 @@ public class AdsManager : MonoBehaviour
         _rewardedAd.OnAdDisplayFailed += _rewardedAd_OnAdDisplayFailed;
         //El jugador cerro el anuncio.
         _rewardedAd.OnAdClosed += _rewardedAd_OnAdClosed;
-        //El jugador obtuvo el evento de recompensa.
+        //El jugador vio el anuncio completo.
         _rewardedAd.OnAdRewarded += _rewardedAd_OnAdRewarded;
         //cargo el anuncio.
         _rewardedAd.LoadAd();
