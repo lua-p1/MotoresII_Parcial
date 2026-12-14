@@ -1,13 +1,31 @@
+using System.Collections;
 using UnityEngine;
-using UnityEngine.Advertisements;
-public class AdsManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityAdsLoadListener, IUnityAdsShowListener
+using Unity.Services.LevelPlay;
+// FLUJO DE LOS ANUNCIOS:
+// 1. ScreenNoStamina llama a AdsManager.Instance.ShowAd().
+// 2. ShowAd() comprueba si el anuncio existe y esta listo (si no, devuelve false y no pasa nada).
+// 3. Reinicia _watchedFull en false.
+// 4. _rewardedAd.ShowAd() solicita a LevelPlay mostrar el anuncio.
+// 5. Si el jugador lo ve completo, LevelPlay dispara OnAdRewarded y _watchedFull pasa a true.
+// 6. Cuando el jugador cierra el anuncio, LevelPlay dispara OnAdClosed.
+// 7. OnAdClosed inicia la corrutina GiveRewardRoutine().
+// 8. GiveRewardRoutine() espera 0.5 segundos (por si OnAdRewarded llega despues de OnAdClosed).
+// 9. Comprueba _watchedFull: si es true da AdCompletedReward (3), si no AdSkippedReward (1). Salen de Remote Config.
+// 10. Agrega la stamina correspondiente mediante StaminaManager.
+// 11. Solicita cargar otro anuncio para la proxima vez.
+public class AdsManager : MonoBehaviour
 {
     public static AdsManager Instance { get; private set; }
-    [SerializeField] private string _androidGameId = "800437922";
-    [SerializeField] private string _placementId = "BP_Interstitial_Android";
-    [SerializeField] private bool _testMode = true;                              
-    private bool _adLoaded = false;                                      
-    private void Awake()                                                
+    //_appKey: identifica la aplicacion.
+    [SerializeField] private string _appKey = "29d895335";
+    //_adUnitId: identifica el anuncio a utilizar.
+    [SerializeField] private string _adUnitId = "dhhgxq59ceddd3be";
+    //Esta variable almacena una instancia de LevelPlayRewardedAd. 
+    //Es decir, representa el anuncio Rewarded.
+    private LevelPlayRewardedAd _rewardedAd;
+    private static bool _initialized; 
+    private bool _watchedFull;   
+    private void Awake()
     {
         if (Instance == null)
             Instance = this;
@@ -16,58 +34,134 @@ public class AdsManager : MonoBehaviour, IUnityAdsInitializationListener, IUnity
     }
     private void Start()
     {
-        if (Advertisement.isInitialized)                 
-            Advertisement.Load(_placementId, this);
-        else
-            Advertisement.Initialize(_androidGameId, _testMode, this);
+        //Si LevelPlay ya se inicializo (en otra escena), no lo vuelvo a inicializar:
+        //creo y cargo el anuncio Rewarded directo. Si no, me suscribo a los eventos y llamo a Init.
+        if (_initialized)
+        {
+            InitializeRewardedAd();
+            return;
+        }
+        LevelPlay.OnInitSuccess += LevelPlay_OnInitSuccess;
+        LevelPlay.OnInitFailed += LevelPlay_OnInitFailed;
+        //Plataforma donde se ejecuta el juego.
+#if UNITY_EDITOR
+        //---- EDITOR ----
+        LevelPlay.Init("editor");
+#elif UNITY_ANDROID
+        //---- CELULAR ----
+    //Solo si es una compilacion de desarrollo, habilito el Test Suite.
+    #if DEVELOPMENT_BUILD
+            //SetMetaData le pasa una opcion al SDK en formato clave -> valor.
+            //Clave "is_test_suite" = el panel de pruebas; valor "enable" = activarlo.
+            //En resumen habilito el modo de pruebas de los anuncios (is_test_suite = enable).
+            //Tiene que ir ANTES de Init: aca lo HABILITO y en OnInitSuccess lo ABRO con LaunchTestSuite.
+            LevelPlay.SetMetaData("is_test_suite", "enable");
+    #endif //// Fin de DEVELOPMENT_BUILD
+        //En el celular siempre inicializo (sea build de prueba o normal).
+        //Inicializo LevelPlay en Android.
+        LevelPlay.Init(_appKey);
+#endif //UNITY_EDITOR / UNITY_ANDROID
+    }
+    #region Initialization Callbacks
+    //Metodo por si inicializa correctamente LevelPlay. Crea y carga el anuncio Rewarded.
+    private void LevelPlay_OnInitSuccess(LevelPlayConfiguration obj)
+    {
+        //si inicializo correctamente, creo y cargo el anuncio Rewarded
+        Debug.Log("LevelPlay initialized successfully");
+#if UNITY_ANDROID && DEVELOPMENT_BUILD
+        //Abro el panel de pruebas de LevelPlay para poder testear los anuncios.
+        LevelPlay.LaunchTestSuite();
+#endif
+        _initialized = true;
+        InitializeRewardedAd();
+    }
+    //Metodo por si falla la inicializacion de LevelPlay. Solo loguea el error.
+    private void LevelPlay_OnInitFailed(LevelPlayInitError obj)
+    {
+        Debug.Log("Failed to initialize LevelPlay");
+    }
+#endregion
+    //Este metodo es el encargado de crear y preparar el anuncio.
+    private void InitializeRewardedAd()
+    {
+        //creo el anuncio Rewarded, dependiendo de la plataforma. En editor uso un id cualquiera, en Android uso el que se seteo en el inspector.
+#if UNITY_EDITOR
+        _rewardedAd = new LevelPlayRewardedAd("editor");
+#elif UNITY_ANDROID
+        _rewardedAd = new LevelPlayRewardedAd(_adUnitId);
+#endif
+        //Se cargo correctamente.
+        _rewardedAd.OnAdLoaded += RewardedAd_OnAdLoaded;
+        //Fallo la carga.
+        _rewardedAd.OnAdLoadFailed += _rewardedAd_OnAdLoadFailed;
+        //Fallo al intentar mostrarse.
+        _rewardedAd.OnAdDisplayFailed += _rewardedAd_OnAdDisplayFailed;
+        //El jugador cerro el anuncio.
+        _rewardedAd.OnAdClosed += _rewardedAd_OnAdClosed;
+        //El jugador vio el anuncio completo.
+        _rewardedAd.OnAdRewarded += _rewardedAd_OnAdRewarded;
+        //cargo el anuncio.
+        _rewardedAd.LoadAd();
+    }
+    #region Rewarded Callbacks
+    //se cargo bien
+    private void RewardedAd_OnAdLoaded(LevelPlayAdInfo info)
+    {
+        Debug.Log("Rewarded ad loaded successfully");
+    }
+    //la carga fallo por algo
+    private void _rewardedAd_OnAdLoadFailed(LevelPlayAdError obj)
+    {
+        Debug.Log("Failed to load rewarded ad: " + obj.ErrorMessage);
+    }
+    //fallo al intentar mostrarse entonces intento recargarlo
+    private void _rewardedAd_OnAdDisplayFailed(LevelPlayAdInfo info, LevelPlayAdError error)
+    {
+        Debug.Log("Failed to show rewarded ad: " + error.ErrorMessage);
+        _rewardedAd.LoadAd();
+    }
+    //cerro el anuncio: arranco la corrutina que da el premio
+    private void _rewardedAd_OnAdClosed(LevelPlayAdInfo info)
+    {
+        Debug.Log("Rewarded ad closed");
+        StartCoroutine(GiveRewardRoutine());
+    }
+    //Lo llama LevelPlay solo cuando el jugador vio el anuncio completo.
+    //Si lo cierra a la mitad, no se llama: _watchedFull queda en false y al cerrar le doy 1.
+    //Que se pueda cerrar a la mitad depende del anuncio: la red decide si la X sale antes o recien al final.
+    //(En el Editor se llama siempre, aunque lo cierres a la mitad: por eso ahi siempre da 3).
+    //Aca solo anoto que lo vio entero: el premio lo doy al cerrar (GiveRewardRoutine).
+    private void _rewardedAd_OnAdRewarded(LevelPlayAdInfo arg1, LevelPlayReward arg2)
+    {
+        Debug.Log("Rewarded ad watched successfully");
+        _watchedFull = true;   //lo vio entero: al cerrar le doy 3
+    }
+    #endregion
+    private IEnumerator GiveRewardRoutine()
+    {
+        //Espero por si OnAdRewarded llega despues de OnAdClosed (en el Editor llega despues)
+        yield return new WaitForSecondsRealtime(0.5f);
+        //le doy la recompensa correspondiente segun si lo vio entero o no
+        int reward = _watchedFull ? RemoteConfigManager.AdCompletedReward : RemoteConfigManager.AdSkippedReward;
+        StaminaManager.Instance.AddStamina(reward);
+        //cargo otro anuncio para la proxima vez que se quiera mostrar
+        _rewardedAd.LoadAd();
     }
     public bool ShowAd()
     {
-        if (!_adLoaded) return false;   // no habia anuncio listo
-        _adLoaded = false;
-        Advertisement.Show(_placementId, this);
-        return true;                    // se pidio mostrar
+        if (_rewardedAd == null || !_rewardedAd.IsAdReady()) return false;
+        //Reiniciamos el estado antes de mostrar un nuevo anuncio.
+        _watchedFull = false;
+        //Solicita mostrar el anuncio.
+        _rewardedAd.ShowAd();
+        return true;
     }
-    #region//Initialization
-    public void OnInitializationComplete()
+    //Me desuscribo de los eventos de LevelPlay y destruyo el anuncio Rewarded para liberar recursos.
+    private void OnDestroy()
     {
-        Advertisement.Load(_placementId, this);
+        LevelPlay.OnInitSuccess -= LevelPlay_OnInitSuccess;
+        LevelPlay.OnInitFailed -= LevelPlay_OnInitFailed;
+        if (_rewardedAd != null)
+            _rewardedAd.DestroyAd();
     }
-    public void OnInitializationFailed(UnityAdsInitializationError error, string message)
-    {
-        Debug.LogWarning($"Unity Ads Initialization Failed: {error.ToString()} - {message}");
-    }
-    #endregion
-    #region//Load
-    public void OnUnityAdsAdLoaded(string placementId)
-    {
-        _adLoaded = true;                                
-    }
-    public void OnUnityAdsFailedToLoad(string placementId, UnityAdsLoadError error, string message)
-    {
-        Debug.LogWarning($"Unity Ads Failed to Load: {placementId} - {error.ToString()} - {message}");
-    }
-    #endregion
-    #region//Show
-    public void OnUnityAdsShowFailure(string placementId, UnityAdsShowError error, string message)
-    {
-        Debug.LogWarning($"Unity Ads Show Failure: {placementId} - {error.ToString()} - {message}");  
-        Advertisement.Load(_placementId, this);                                                
-    }
-    public void OnUnityAdsShowComplete(string placementId, UnityAdsShowCompletionState showCompletionState)
-    {
-        Debug.Log($"Unity Ads Show Complete: {placementId} - {showCompletionState.ToString()}");
-        if (showCompletionState == UnityAdsShowCompletionState.COMPLETED)      
-            StaminaManager.Instance.AddStamina(RemoteConfigManager.AdCompletedReward);
-        else if (showCompletionState == UnityAdsShowCompletionState.SKIPPED) 
-            StaminaManager.Instance.AddStamina(RemoteConfigManager.AdSkippedReward);
-        Advertisement.Load(_placementId, this);
-    }
-    public void OnUnityAdsShowStart(string placementId)
-    {
-    }
-    public void OnUnityAdsShowClick(string placementId)
-    {
-    }
-    #endregion
 }
