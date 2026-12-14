@@ -3,14 +3,14 @@ using UnityEngine;
 using Unity.Services.LevelPlay;
 // FLUJO DE LOS ANUNCIOS:
 // 1. ScreenNoStamina llama a AdsManager.Instance.ShowAd().
-// 2. ShowAd() comprueba si el anuncio existe y esta listo.
+// 2. ShowAd() comprueba si el anuncio existe y esta listo (si no, devuelve false y no pasa nada).
 // 3. Reinicia _watchedFull en false.
 // 4. _rewardedAd.ShowAd() solicita a LevelPlay mostrar el anuncio.
-// 5. Si el jugador obtiene la recompensa, LevelPlay dispara OnAdRewarded y _watchedFull pasa a true.
+// 5. Si el jugador lo ve completo, LevelPlay dispara OnAdRewarded y _watchedFull pasa a true.
 // 6. Cuando el jugador cierra el anuncio, LevelPlay dispara OnAdClosed.
 // 7. OnAdClosed inicia la corrutina GiveRewardRoutine().
-// 8. GiveRewardRoutine() espera 0.5 segundos.
-// 9. Comprueba _watchedFull para determinar que recompensa corresponde.
+// 8. GiveRewardRoutine() espera 0.5 segundos (por si OnAdRewarded llega despues de OnAdClosed).
+// 9. Comprueba _watchedFull: si es true da AdCompletedReward (3), si no AdSkippedReward (1). Salen de Remote Config.
 // 10. Agrega la stamina correspondiente mediante StaminaManager.
 // 11. Solicita cargar otro anuncio para la proxima vez.
 public class AdsManager : MonoBehaviour
