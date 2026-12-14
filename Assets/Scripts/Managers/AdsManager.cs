@@ -43,18 +43,24 @@ public class AdsManager : MonoBehaviour
         }
         LevelPlay.OnInitSuccess += LevelPlay_OnInitSuccess;
         LevelPlay.OnInitFailed += LevelPlay_OnInitFailed;
+        //Plataforma donde se ejecuta el juego.
 #if UNITY_EDITOR
+        //---- EDITOR ----
         LevelPlay.Init("editor");
 #elif UNITY_ANDROID
-#if DEVELOPMENT_BUILD
-        //SetMetaData le pasa una opcion al SDK en formato clave -> valor.
-        //Clave "is_test_suite" = el panel de pruebas; valor "enable" = activarlo.
-        //En resumen habilito el modo de pruebas de los anuncios (is_test_suite = enable). 
-        //Tiene que ir ANTES de Init: aca lo HABILITO y en OnInitSuccess lo ABRO con LaunchTestSuite.
-        LevelPlay.SetMetaData("is_test_suite", "enable");
-#endif
+        //---- CELULAR ----
+    //Solo si es una compilacion de desarrollo, habilito el Test Suite.
+    #if DEVELOPMENT_BUILD
+            //SetMetaData le pasa una opcion al SDK en formato clave -> valor.
+            //Clave "is_test_suite" = el panel de pruebas; valor "enable" = activarlo.
+            //En resumen habilito el modo de pruebas de los anuncios (is_test_suite = enable).
+            //Tiene que ir ANTES de Init: aca lo HABILITO y en OnInitSuccess lo ABRO con LaunchTestSuite.
+            LevelPlay.SetMetaData("is_test_suite", "enable");
+    #endif //// Fin de DEVELOPMENT_BUILD
+        //En el celular siempre inicializo (sea build de prueba o normal).
+        //Inicializo LevelPlay en Android.
         LevelPlay.Init(_appKey);
-#endif
+#endif //UNITY_EDITOR / UNITY_ANDROID
     }
     #region Initialization Callbacks
     //Metodo por si inicializa correctamente LevelPlay. Crea y carga el anuncio Rewarded.
