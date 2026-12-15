@@ -25,4 +25,10 @@ public class ScreenBase : MonoBehaviour, IScreen
     {
         Destroy(gameObject);
     }
+    //Boton Atras de Android: por defecto cierra la pantalla, igual que el boton Back.
+    //Las que no se pueden cerrar asi (Victory, GameOver, carteles del tutorial) o hacen otra cosa (menu) lo sobrescriben.
+    public virtual void OnBackPressed()
+    {
+        BTN_Back();
+    }
 }

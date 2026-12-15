@@ -6,7 +6,7 @@ using Unity.Services.RemoteConfig;
 using UnityEngine;
 //Valores del juego que se cambian desde Unity Remote Config sin sacar otra version (esta en las 4 escenas).
 //Al arrancar, si hay internet, inicializa Unity Services (login anonimo) y baja la config. Si falla o no hay internet,
-//cada propiedad devuelve su valor por defecto. Los usan CurrencyManager, StaminaManager y AdsManager.
+//cada propiedad devuelve su valor por defecto. Los usan ScreenVictory, StaminaManager, AdsManager, LevelManager y los spawners de enemigos.
 public class RemoteConfigManager : MonoBehaviour
 {
     public struct UserAttributes { }
@@ -16,6 +16,11 @@ public class RemoteConfigManager : MonoBehaviour
     public static int AdCompletedReward => RemoteConfigService.Instance.appConfig.GetInt("adCompletedReward", 3);
     public static int AdSkippedReward => RemoteConfigService.Instance.appConfig.GetInt("adSkippedReward", 1);
     public static bool RefundStaminaOnWin => RemoteConfigService.Instance.appConfig.GetBool("refundStaminaOnWin", false);
+    //Tope de enemigos vivos en pantalla, sumando todos los spawners. El default 20 es el maximo de hoy (no frena nada).
+    public static int MaxEnemiesOnScreen => RemoteConfigService.Instance.appConfig.GetInt("maxEnemiesOnScreen", 20);
+    //Enemigos a matar para ganar un nivel. La key lleva el nombre de la escena: "enemiesToKillLevel1", "enemiesToKillLevel2".
+    //Si esa key no esta en el dashboard (ej: Tutorial), devuelve defaultValue (el valor del Inspector del LevelManager).
+    public static int GetEnemiesToKill(string sceneName, int defaultValue) => RemoteConfigService.Instance.appConfig.GetInt("enemiesToKill" + sceneName, defaultValue);
     private async void Start()
     {
         try

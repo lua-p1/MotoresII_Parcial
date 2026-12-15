@@ -40,7 +40,13 @@ public class PatrolEnemySpawner : MonoBehaviour , IPauseable
     }
     private void TrySpawnEnemy()
     {
+        //Para spawnear tienen que cumplirse los 2 limites (si cualquiera esta lleno, no spawnea):
+        //1) El de este tipo: maxAliveEnemies del Inspector. Ej: no mas de 5 Patrols.
+        //2) El total de la pantalla, sumando todos los spawners: maxEnemiesOnScreen de Remote Config. Ej: no mas de 20.
+        //Ej con total 20: si ya hay 20 vivos entre todos, no spawnea aunque a este tipo todavia le quede lugar.
+        //Cuando muere uno se libera un lugar, y lo ocupa el primer spawner al que le toque su turno.
         if (_enemyService.ActiveCount >= maxAliveEnemies) return;
+        if (EnemyBase.CountAlive() >= RemoteConfigManager.MaxEnemiesOnScreen) return;
         for (int i = 0; i < maxSpawnAttempts; i++)
         {
             Bounds bounds = platforms[Random.Range(0, platforms.Length)].bounds;

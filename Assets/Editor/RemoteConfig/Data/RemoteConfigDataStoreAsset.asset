@@ -12,34 +12,54 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 469c24fdb3bd6431b92cc1465bd9166b, type: 3}
   m_Name: RemoteConfigDataStoreAsset
   m_EditorClassIdentifier: 
-  _rsKeyList: "[\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"d800ec04-6a2e-4b9d-9ca7-e618efa44762\"\r\n   
+  _rsKeyList: "[\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"6bd6a422-a709-4acd-b48e-fdff598e1633\"\r\n   
     },\r\n    \"rs\": {\r\n      \"key\": \"coinsPerWin\",\r\n      \"type\": \"int\",\r\n     
     \"value\": 100\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
-    \"fd98c21e-a6e7-4cec-88f6-17f62a6533d6\"\r\n    },\r\n    \"rs\": {\r\n     
+    \"b2c69e7e-fd88-4939-8e7e-55c4c04ae475\"\r\n    },\r\n    \"rs\": {\r\n     
     \"key\": \"secondsToRecover\",\r\n      \"type\": \"float\",\r\n      \"value\":
-    60.0\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"e9af95ed-a730-4ee7-a1dc-006e492a3ce2\"\r\n   
+    60.0\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"4cfdf230-9e16-4b7f-94a2-44f7cbf8ef0e\"\r\n   
     },\r\n    \"rs\": {\r\n      \"key\": \"adCompletedReward\",\r\n      \"type\":
     \"int\",\r\n      \"value\": 3\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n     
-    \"entityId\": \"a86ead8e-fd49-4d17-99ee-19aae9058551\"\r\n    },\r\n    \"rs\":
+    \"entityId\": \"f6492e9b-48a7-45b5-9faf-9860b3c7f47e\"\r\n    },\r\n    \"rs\":
     {\r\n      \"key\": \"adSkippedReward\",\r\n      \"type\": \"int\",\r\n     
     \"value\": 1\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
-    \"6fc457ec-6f40-4c08-86b1-6f1d3faa2b36\"\r\n    },\r\n    \"rs\": {\r\n     
+    \"a1720b29-39b9-45e9-8c44-053aab81becd\"\r\n    },\r\n    \"rs\": {\r\n     
     \"key\": \"refundStaminaOnWin\",\r\n      \"type\": \"bool\",\r\n      \"value\":
-    true\r\n    }\r\n  }\r\n]"
-  _rsLastCachedKeyList: "[\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"d800ec04-6a2e-4b9d-9ca7-e618efa44762\"\r\n   
+    true\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"0d157405-94f1-41a9-96dd-2c5a5b162953\"\r\n   
+    },\r\n    \"rs\": {\r\n      \"key\": \"maxEnemiesOnScreen\",\r\n      \"type\":
+    \"int\",\r\n      \"value\": 20\r\n    }\r\n  },\r\n  {\r\n    \"metadata\":
+    {\r\n      \"entityId\": \"9968e1b6-1886-4b39-8c4e-dc4d045e06ae\"\r\n    },\r\n   
+    \"rs\": {\r\n      \"key\": \"enemiesToKillLevel1\",\r\n      \"type\": \"int\",\r\n     
+    \"value\": 20\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
+    \"235c6423-1157-41bf-86d4-ce6028331568\"\r\n    },\r\n    \"rs\": {\r\n     
+    \"key\": \"enemiesToKillLevel2\",\r\n      \"type\": \"int\",\r\n      \"value\":
+    35\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"4c8dfb0f-254e-4742-b93e-b67bc59ef6df\"\r\n   
+    },\r\n    \"rs\": {\r\n      \"key\": \"enemiesToKillTutorial\",\r\n      \"type\":
+    \"int\",\r\n      \"value\": 10\r\n    }\r\n  }\r\n]"
+  _rsLastCachedKeyList: "[\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"6bd6a422-a709-4acd-b48e-fdff598e1633\"\r\n   
     },\r\n    \"rs\": {\r\n      \"key\": \"coinsPerWin\",\r\n      \"type\": \"int\",\r\n     
     \"value\": 100\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
-    \"fd98c21e-a6e7-4cec-88f6-17f62a6533d6\"\r\n    },\r\n    \"rs\": {\r\n     
+    \"b2c69e7e-fd88-4939-8e7e-55c4c04ae475\"\r\n    },\r\n    \"rs\": {\r\n     
     \"key\": \"secondsToRecover\",\r\n      \"type\": \"float\",\r\n      \"value\":
-    60.0\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"e9af95ed-a730-4ee7-a1dc-006e492a3ce2\"\r\n   
+    60.0\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"4cfdf230-9e16-4b7f-94a2-44f7cbf8ef0e\"\r\n   
     },\r\n    \"rs\": {\r\n      \"key\": \"adCompletedReward\",\r\n      \"type\":
     \"int\",\r\n      \"value\": 3\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n     
-    \"entityId\": \"a86ead8e-fd49-4d17-99ee-19aae9058551\"\r\n    },\r\n    \"rs\":
+    \"entityId\": \"f6492e9b-48a7-45b5-9faf-9860b3c7f47e\"\r\n    },\r\n    \"rs\":
     {\r\n      \"key\": \"adSkippedReward\",\r\n      \"type\": \"int\",\r\n     
     \"value\": 1\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
-    \"6fc457ec-6f40-4c08-86b1-6f1d3faa2b36\"\r\n    },\r\n    \"rs\": {\r\n     
+    \"a1720b29-39b9-45e9-8c44-053aab81becd\"\r\n    },\r\n    \"rs\": {\r\n     
     \"key\": \"refundStaminaOnWin\",\r\n      \"type\": \"bool\",\r\n      \"value\":
-    true\r\n    }\r\n  }\r\n]"
+    true\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"0d157405-94f1-41a9-96dd-2c5a5b162953\"\r\n   
+    },\r\n    \"rs\": {\r\n      \"key\": \"maxEnemiesOnScreen\",\r\n      \"type\":
+    \"int\",\r\n      \"value\": 20\r\n    }\r\n  },\r\n  {\r\n    \"metadata\":
+    {\r\n      \"entityId\": \"9968e1b6-1886-4b39-8c4e-dc4d045e06ae\"\r\n    },\r\n   
+    \"rs\": {\r\n      \"key\": \"enemiesToKillLevel1\",\r\n      \"type\": \"int\",\r\n     
+    \"value\": 20\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
+    \"235c6423-1157-41bf-86d4-ce6028331568\"\r\n    },\r\n    \"rs\": {\r\n     
+    \"key\": \"enemiesToKillLevel2\",\r\n      \"type\": \"int\",\r\n      \"value\":
+    35\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"4c8dfb0f-254e-4742-b93e-b67bc59ef6df\"\r\n   
+    },\r\n    \"rs\": {\r\n      \"key\": \"enemiesToKillTutorial\",\r\n      \"type\":
+    \"int\",\r\n      \"value\": 10\r\n    }\r\n  }\r\n]"
   _environments: "[\r\n  {\r\n    \"projectId\": \"f33f9abe-5e69-44a8-add2-99dab36ad97e\",\r\n   
     \"name\": \"production\",\r\n    \"id\": \"70b38dbb-008c-471e-beaa-61133995beec\",\r\n   
     \"isDefault\": true,\r\n    \"createdAt\": \"2026-09-11T13:34:43Z\",\r\n    \"updatedAt\":
