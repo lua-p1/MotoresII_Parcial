@@ -6,7 +6,7 @@ using Unity.Services.RemoteConfig;
 using UnityEngine;
 //Valores del juego que se cambian desde Unity Remote Config sin sacar otra version (esta en las 4 escenas).
 //Al arrancar, si hay internet, inicializa Unity Services (login anonimo) y baja la config. Si falla o no hay internet,
-//cada propiedad devuelve su valor por defecto. Los usan ScreenVictory, StaminaManager, AdsManager, LevelManager y los spawners de enemigos.
+//cada propiedad devuelve su valor por defecto. Los usan ScreenVictory, StaminaManager, AdsManager, LevelManager, PlayerHealth y los spawners de enemigos.
 public class RemoteConfigManager : MonoBehaviour
 {
     public struct UserAttributes { }
@@ -21,6 +21,11 @@ public class RemoteConfigManager : MonoBehaviour
     //Enemigos a matar para ganar un nivel. La key lleva el nombre de la escena: "enemiesToKillLevel1", "enemiesToKillLevel2".
     //Si esa key no esta en el dashboard (ej: Tutorial), devuelve defaultValue (el valor del Inspector del LevelManager).
     public static int GetEnemiesToKill(string sceneName, int defaultValue) => RemoteConfigService.Instance.appConfig.GetInt("enemiesToKill" + sceneName, defaultValue);
+    //Vida maxima del player (en corazones). Si la key no esta, devuelve defaultValue (el valor del Inspector del PlayerHealth).
+    //El corazon extra de la tienda se suma aparte, despues.
+    public static int GetPlayerMaxHealth(int defaultValue) => RemoteConfigService.Instance.appConfig.GetInt("playerMaxHealth", defaultValue);
+    //Segundos que el player queda invencible (titilando) despues de recibir dano. Si la key no esta, devuelve defaultValue (el del Inspector).
+    public static float GetPlayerInvincibility(float defaultValue) => RemoteConfigService.Instance.appConfig.GetFloat("playerInvincibilityDuration", defaultValue);
     private async void Start()
     {
         try

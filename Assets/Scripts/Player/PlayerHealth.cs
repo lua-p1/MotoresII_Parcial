@@ -1,7 +1,8 @@
 using System;
 using System.Collections;
 using UnityEngine;
-
+//Vida del player: recibe dano (IDamageable), queda invencible un rato despues de cada golpe y dispara GameOver al llegar a 0.
+//La vida maxima y el tiempo de invencibilidad vienen de Remote Config (si no hay, quedan los del Inspector).
 public class PlayerHealth : MonoBehaviour, IDamageable
 {
     [Header("Health Config")]
@@ -23,6 +24,10 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     private void Awake()
     {
+        //Remote Config: si no hay internet o la key no esta en el dashboard, quedan los valores del Inspector.
+        //Va ANTES del corazon extra, asi el +1 de la tienda se suma sobre la vida que vino de Remote Config.
+        maxHealth = RemoteConfigManager.GetPlayerMaxHealth((int)maxHealth);
+        invincibilityDuration = RemoteConfigManager.GetPlayerInvincibility(invincibilityDuration);
         if (ExtraHeartItem.Consume()) maxHealth += 1;
         CurrentHealth = maxHealth;
 
