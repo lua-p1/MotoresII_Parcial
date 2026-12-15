@@ -41,4 +41,11 @@ public class ScreenGameplay : IScreen
         _pauseables.Clear();
         GameObject.Destroy(_root.gameObject);
     }
+    //Boton Atras mientras se juega: abre la pausa (igual que el PauseButton del HUD).
+    //Si no se esta jugando (antes de empezar o ya termino) no hace nada.
+    public void OnBackPressed()
+    {
+        if (!GameManager.IsPlaying) return;
+        ScreenManager.Instance.Push(ScreenNames.Pause);
+    }
 }

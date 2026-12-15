@@ -35,6 +35,13 @@ public class ScreenManager : MonoBehaviour
         }
         Push(_root.CreateRootScreen());
     }
+    //Boton Atras de Android: en Unity llega como la tecla Escape (en el Editor se prueba con Esc).
+    //Le aviso solo a la pantalla de arriba de todo y ella decide que hacer (polimorfismo, igual que Activate y Release).
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Escape) && _screenStack.Count > 0)
+            _screenStack.Peek().OnBackPressed();
+    }
     public void Pop()
     {
         if (_screenStack.Count == 1) return; // si solo queda el root (siempre el de abajo de todo), no lo saco

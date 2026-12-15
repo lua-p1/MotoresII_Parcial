@@ -15,4 +15,6 @@ public class ScreenEnd : ScreenBase
     {
         SceneLoader.Instance.LoadScene(SceneNames.MainMenu);
     }
+    //Atras no hace nada: el nivel termino y hay que elegir con los botones (Restart, Menu o Next Level).
+    public override void OnBackPressed() { }
 }

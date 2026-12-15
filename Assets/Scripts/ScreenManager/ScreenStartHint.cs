@@ -12,4 +12,6 @@ public class ScreenStartHint : ScreenBase
     {
         BTN_Back();
     }
+    //Atras no lo cierra: el cartel se cierra solo cuando empieza el juego (GameStart).
+    public override void OnBackPressed() { }
 }

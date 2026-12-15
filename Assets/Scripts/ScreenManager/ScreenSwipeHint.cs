@@ -22,4 +22,6 @@ public class ScreenSwipeHint : ScreenBase, IPointerDownHandler
         _isClosing = true;
         BTN_Back();
     }
+    //Atras no lo cierra: el cartel se cierra tocando la pantalla (asi el jugador hace el swipe que se le pide).
+    public override void OnBackPressed() { }
 }
