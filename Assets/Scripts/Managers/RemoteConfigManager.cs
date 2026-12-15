@@ -6,7 +6,7 @@ using Unity.Services.RemoteConfig;
 using UnityEngine;
 //Valores del juego que se cambian desde Unity Remote Config sin sacar otra version (esta en las 4 escenas).
 //Al arrancar, si hay internet, inicializa Unity Services (login anonimo) y baja la config. Si falla o no hay internet,
-//cada propiedad devuelve su valor por defecto. Los usan ScreenVictory, StaminaManager, AdsManager, LevelManager, PlayerHealth y los spawners de enemigos.
+//cada propiedad devuelve su valor por defecto. Los usan ScreenVictory, StaminaManager, AdsManager, LevelManager, PlayerHealth, los enemigos (PatrolEnemy y GhostEnemy) y sus spawners.
 public class RemoteConfigManager : MonoBehaviour
 {
     public struct UserAttributes { }
@@ -26,6 +26,11 @@ public class RemoteConfigManager : MonoBehaviour
     public static int GetPlayerMaxHealth(int defaultValue) => RemoteConfigService.Instance.appConfig.GetInt("playerMaxHealth", defaultValue);
     //Segundos que el player queda invencible (titilando) despues de recibir dano. Si la key no esta, devuelve defaultValue (el del Inspector).
     public static float GetPlayerInvincibility(float defaultValue) => RemoteConfigService.Instance.appConfig.GetFloat("playerInvincibilityDuration", defaultValue);
+    //Velocidad de los enemigos que patrullan: Slime y Wizard (el Wizard hereda de PatrolEnemy, asi que comparte esta key).
+    //Si la key no esta, devuelve defaultValue (el speed del Inspector del prefab).
+    public static float GetPatrolEnemySpeed(float defaultValue) => RemoteConfigService.Instance.appConfig.GetFloat("patrolEnemySpeed", defaultValue);
+    //Velocidad horizontal promedio del Ghost. Si la key no esta, devuelve defaultValue (el horizontalSpeed del Inspector).
+    public static float GetGhostSpeed(float defaultValue) => RemoteConfigService.Instance.appConfig.GetFloat("ghostSpeed", defaultValue);
     private async void Start()
     {
         try

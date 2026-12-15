@@ -2,6 +2,7 @@ using UnityEngine;
 //GhostEnemy hereda de EnemyBase.
 //Se mueve con la estrategia FloorWaveMovement: cruza ondulando y cambia de piso,
 //con mas chance de ir al piso del player.
+//La velocidad viene de Remote Config (ghostSpeed); si no hay, usa la del Inspector.
 public class GhostEnemy : EnemyBase
 {
     [Header("Horizontal Movement Config")]
@@ -32,9 +33,11 @@ public class GhostEnemy : EnemyBase
     public void Initialize(Vector2 spawnPos, float initialDirection, float minX, float maxX,
         float[] floorHeights, Transform player)
     {
+        //Remote Config: si no hay internet o la key no esta, queda el horizontalSpeed del Inspector.
+        float currentSpeed = RemoteConfigManager.GetGhostSpeed(horizontalSpeed);
         IMovementEnemy movement = new FloorWaveMovement(transform, spawnPos, initialDirection,
             minX, maxX, floorHeights, player,
-            horizontalSpeed, speedVariation, floatAmplitude, floatFrequency,
+            currentSpeed, speedVariation, floatAmplitude, floatFrequency,
             minFloorChangeTime, maxFloorChangeTime, chanceToPickPlayerFloor, smoothTime);
         ResetEnemy(spawnPos, movement);
     }

@@ -402,6 +402,8 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 7a7f4ba2385a5ca4f8186d346e71f86a, type: 3}
   - id: 8
     clip: {fileID: 8300000, guid: 2132a3b9e2b637740aa501a095390e70, type: 3}
+  - id: 7
+    clip: {fileID: 8300000, guid: e6a39d4e2c5005140b491cbc6756ede2, type: 3}
   volume: 1
   musicClip: {fileID: 8300000, guid: 54b8a923dac765b488933b86b6885477, type: 3}
   musicVolume: 0.45
@@ -28734,7 +28736,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _appKey: 29d895335
-  _adUnitId: dhhgxq59ceddd3be
+  _rewardedAdUnitId: dhhgxq59ceddd3be
+  _bannerAdUnitId: t6kcrtg89io6wqri
+  _showBanner: 0
 --- !u!1 &1348465043
 GameObject:
   m_ObjectHideFlags: 0
